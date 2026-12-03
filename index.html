@@ -7,7 +7,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;touch-action:manipulation}
 header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--pn);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 header h1{margin:0;font-size:18px;letter-spacing:.5px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:6px}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1}
 button,select,input,textarea{font:inherit;color:var(--tx)}
 button{background:var(--pn);border:1px solid var(--bd);border-radius:7px;padding:6px 11px;cursor:pointer}
 button.p,nav button.on{background:var(--ac);border-color:var(--ac);color:#04121f;font-weight:600}
@@ -47,8 +47,17 @@ main{padding:12px;max-width:1300px;margin:auto}
 #hand{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;overflow-x:auto;background:#000b;min-height:112px;align-items:flex-end;z-index:3;touch-action:pan-x}
 #hand img{height:96px;aspect-ratio:63/88;border-radius:5px;flex:none;cursor:pointer}#hand img.sl{transform:translateY(-8px);outline-width:3px}
 .ban{position:absolute;left:8px;right:8px;bottom:118px;text-align:center;background:#000c;color:#fff;border:1px solid #38d0ff;border-radius:8px;padding:3px 8px;z-index:3;font-size:13px;pointer-events:none}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(155,107,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(56,208,255,.14),transparent 55%),linear-gradient(rgba(56,208,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(56,208,255,.045) 1px,transparent 1px) 0 0/32px 32px,var(--bg);background-attachment:fixed}
+header{box-shadow:0 1px 18px -6px var(--ac)}header h1{filter:drop-shadow(0 0 6px var(--ac))}
+.pn{box-shadow:0 0 0 1px rgba(56,208,255,.10),0 8px 24px -12px rgba(0,0,0,.6)}
+button{transition:border-color .15s,box-shadow .15s,transform .1s}button:hover{border-color:var(--ac);box-shadow:0 0 10px -2px var(--ac)}button:active{transform:scale(.96)}
+button.p,nav button.on{box-shadow:0 0 14px -3px var(--ac)}
+.g img{transition:transform .15s,box-shadow .15s}.g img:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 6px 18px -4px var(--ac)}
+.ct.on{box-shadow:0 0 12px -3px var(--ac)}.md{box-shadow:0 0 40px -10px var(--ac)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 2px rgba(56,208,255,.25)}
+input[type=range]{padding:0;accent-color:var(--ac)}
 </style></head><body>
-<header><h1>DSC</h1><nav><button data-a="tab" data-i="lib">Biblioteca</button><button data-a="tab" data-i="deck">Deck</button><button data-a="tab" data-i="mesa">Mesa</button><button data-a="tab" data-i="onl">Online</button></nav><span class="mu" style="margin-left:auto" id="st"></span></header>
+<header><h1>DSC</h1><nav><button data-a="tab" data-i="lib">Biblioteca</button><button data-a="tab" data-i="deck">Deck</button><button data-a="tab" data-i="mesa">Mesa</button><button data-a="tab" data-i="onl">Online</button><button data-a="tab" data-i="cfg">Config</button></nav><span class="mu" style="margin-left:auto" id="st"></span></header>
 <main id="app"></main><div id="lb"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -88,13 +97,13 @@ else if(S.ec&&cat(S.ec))h=`<div class="ov"><div class="md"><b>Editar catálogo</
 else if(c)h=`<div class="ov"><div class="md"><img class="big" data-zoom="${c.id}" src="${url(c)}"><div class="fm"><label class="mu fw">Nome<input data-ce="name" value="${esc(c.name)}"></label><label class="mu">Tipo<input data-ce="type" value="${esc(c.type)}"></label><label class="mu">HP<input data-ce="hp" value="${esc(c.hp)}"></label><label class="mu">ATK<input data-ce="atk" value="${esc(c.atk)}"></label><label class="mu">DEF<input data-ce="def" value="${esc(c.def)}"></label>${S.fields.map(n=>`<label class="mu">${esc(n)}<input data-cf="${esc(n)}" value="${esc((c.cf||{})[n])}"></label>`).join('')}<label class="mu fw">Descrição<textarea data-ce="desc" rows="3">${esc(c.desc)}</textarea></label></div><div class="row"><input id="nf2" placeholder="Novo campo de procura (ex.: Raridade)"><button data-a="addfield2">+ Campo de procura</button></div><p class="ok">Alterações salvas automaticamente.</p>
 <div class="row"><select data-mv="${c.id}"><option value="">Raiz</option>${S.cats.map(k=>`<option value="${k.id}" ${c.cat==k.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select></div>
 <div class="row"><label class="drop" style="padding:6px 10px;flex:1">Trocar imagem<input type="file" id="ri" accept="image/*" hidden></label><button class="d" data-a="delcard" data-i="${c.id}">Excluir</button><button data-a="close">Voltar</button></div></div></div>`;return h}
-function render(){$('#app').innerHTML=(S.tab=='lib'?lib():S.tab=='deck'?dk():S.tab=='onl'?onv():ms())+ov();if(S.tab=='mesa'&&M.on)draw();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i==S.tab));$('#st').textContent=S.nodb?'Sem armazenamento: nada será salvo':''}
+function render(){$('#app').innerHTML=(S.tab=='lib'?lib():S.tab=='deck'?dk():S.tab=='cfg'?cfgv():S.tab=='onl'?onv():ms())+ov();if(S.tab=='mesa'&&M.on)draw();$('main').style.zoom=S.tab=='mesa'?1:AU.sc;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i==S.tab));$('#st').textContent=S.nodb?'Sem armazenamento: nada será salvo':''}
 const saveDeck=d=>put('decks',{id:d.id,name:d.name,cover:d.cover,cards:d.cards});
 const addC=id=>{S.deck.cards[id]=(S.deck.cards[id]||0)+1;if(!S.deck.cover)S.deck.cover=id;render()};
 const remC=id=>{if(!S.deck.cards[id])return;if(--S.deck.cards[id]<=0){delete S.deck.cards[id];if(S.deck.cover==id)S.deck.cover=Object.keys(S.deck.cards)[0]||null}render()};
 const confirmA=(msg,ok)=>{S.ask={msg,ok};render()};
 const addFiles=fs=>{S.pend=[...fs].filter(f=>f.type.startsWith('image/')).map(f=>({file:f,url:URL.createObjectURL(f)}));S.msg='';render()};
-async function act(a,i){if(a=='lbx'){$('#lb').innerHTML='';return}if(a.startsWith('m_'))return mact(a,i);if(a.startsWith('o_'))return oact(a);
+async function act(a,i){if(a=='lbx'){$('#lb').innerHTML='';return}if(a=='mus'){AU.mus=!AU.mus;music(AU.mus);cfgsave();render();return}if(a.startsWith('m_'))return mact(a,i);if(a.startsWith('o_'))return oact(a);
 if(a=='tab'){S.tab=i;S.q='';S.msg='';render()}
 else if(a=='cat'){S.cat=i;S.q='';render()}
 else if(a=='open'){S.sel=i;render()}else if(a=='close'){S.sel=null;render()}
@@ -113,7 +122,7 @@ else if(a=='savedeck'){const d=S.deck;d.name=d.name.trim()||'Deck sem nome';if(!
 else if(a=='newdeck'){S.deck={id:null,name:'',cover:null,cards:{}};S.msg='';render()}
 else if(a=='deldeck')confirmA('Excluir este deck? As cartas continuam na biblioteca.',async()=>{await del('decks',S.deck.id);S.decks=S.decks.filter(x=>x.id!=S.deck.id);S.deck={id:null,name:'',cover:null,cards:{}}})}
 let LC={id:null,t:0},ST;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const x=t.dataset.d&&t.dataset.j;if(x){const n=Date.now();if(LC.id==x&&n-LC.t<450){LC={id:null,t:0};return t.dataset.d=='add'?addC(x):remC(x)}LC={id:x,t:n}}act(t.dataset.a,t.dataset.i)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(AU.want&&!MU){AU.want=false;music(true)}if(!t)return;sfx(['m_draw','m_bot','m_flip','m_place','m_placef','m_hand','m_top','m_bottom','m_goz'].includes(t.dataset.a)?'card':['m_ans','m_cok'].includes(t.dataset.a)?'ok':'click');const x=t.dataset.d&&t.dataset.j;if(x){const n=Date.now();if(LC.id==x&&n-LC.t<450){LC={id:null,t:0};return t.dataset.d=='add'?addC(x):remC(x)}LC={id:x,t:n}}act(t.dataset.a,t.dataset.i)});
 
 document.addEventListener('input',async e=>{const t=e.target,d=t.dataset;
 if(t.id=='fi')addFiles(t.files);
@@ -126,13 +135,14 @@ else if(d.ld){const x=S.decks.find(k=>k.id==t.value);S.deck=x?{id:x.id,name:x.na
 else if(d.ce||d.cf){const c=card(S.sel);if(!c)return;if(d.ce)c[d.ce]=t.value;else{c.cf=c.cf||{};c.cf[d.cf]=t.value}clearTimeout(ST);ST=setTimeout(()=>put('cards',c),300)}
 else if(d.lp){M.l[d.lp]=t.value;if(O.on)olife(+d.lp)}else if(d.on){O.in[d.on]=t.value;if(d.on=='name')try{localStorage.setItem('dsc_name',t.value)}catch(e){}}
 else if(d.lp0)0;else if(d.dq)M.dq=t.value;else if(d.dt){M.dt=t.value;draw()}else if(d.xs)M.xs=t.value;
+else if(d.set)cfgset(d.set,t.value);
 else if(d.md)M.did=t.value;
 else if(d.mv){const c=card(d.mv);c.cat=t.value||null;await put('cards',c);render()}});
 /* ===== MESA LOCAL ===== */
 S.maps=[];const M={log:[],logv:false,pf:false,zn:[],zs:null,nz:null,dice:false,dq:1,dt:6,xs:'',res:'',l:['',''],on:false,did:null,map:null,deck:[],hand:[],t:[],z:{s:1,x:0,y:0},sel:null,place:null,menu:false,search:false,pvw:null,W:1600,H:1000,cw:114,k:0,msg:'',hl:null,ht:0};
 const lg=s=>{if(O.on)return;M.log.unshift(new Date().toLocaleTimeString('pt-BR')+' · '+s);M.log.length=Math.min(M.log.length,60)};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function ms(){if(M.on)return `<div class="mv" id="mv"><div id="world"></div><div class="zb"><button data-a="m_log">Registro</button><button data-a="m_zone">+ Zona</button><button data-a="m_dice">Dados</button><button data-a="m_zi">+</button><button data-a="m_zo">−</button><button class="d" data-a="m_exit">Sair da mesa</button></div><div class="hud">${[0,1].map(p=>`<div>J${p+1}<button data-a="m_lm" data-i="${p}:-1">−</button><input type="number" id="l${p}" data-lp="${p}" placeholder="vida" value="${esc(M.l[p])}"><button data-a="m_lm" data-i="${p}:1">+</button></div>`).join('')}</div><div id="tool"></div><div id="hand"></div></div>`;
+function ms(){if(M.on)return `<div class="mv" id="mv"><div id="world"></div><div class="zb">${O.on?'<button data-a="m_field">Campo</button>':''}<button data-a="m_log">Registro</button><button data-a="m_zone">+ Zona</button><button data-a="m_dice">Dados</button><button data-a="m_zi">+</button><button data-a="m_zo">−</button><button class="d" data-a="m_exit">Sair da mesa</button></div><div class="hud">${[0,1].map(p=>`<div><span id="ln${p}">J${p+1}</span><button data-a="m_lm" data-i="${p}:-1">−</button><input type="number" id="l${p}" data-lp="${p}" placeholder="vida" value="${esc(M.l[p])}"><button data-a="m_lm" data-i="${p}:1">+</button></div>`).join('')}</div><div id="tool"></div><div id="hand"></div></div>`;
 return `<div class="pn"><b>Deck da partida</b><select data-md="1"><option value="">Escolha um deck…</option>${S.decks.map(d=>`<option value="${d.id}" ${M.did==d.id?'selected':''}>${esc(d.name)} (${Object.values(d.cards).reduce((a,b)=>a+b,0)})</option>`).join('')}</select>${S.decks.length?'':'<p class="mu">Salve um deck na aba Deck primeiro.</p>'}</div>
 <div class="pn"><b>Campos salvos</b>${S.maps.map(m=>`<div class="ct ${M.map==m.id?'on':''}" data-a="m_map" data-i="${m.id}"><img src="${url(m)}"><span>${esc(m.name)}</span><button data-a="m_delmap" data-i="${m.id}" title="Excluir">✕</button></div>`).join('')||'<p class="mu">Nenhum campo salvo. Sem campo, a mesa começa em branco.</p>'}
 <div class="row"><input id="mn" placeholder="Nome do campo"><input id="mi" type="file" accept="image/*"><button data-a="m_addmap">Salvar campo</button></div></div>
@@ -143,7 +153,7 @@ if(m){const im=new Image();im.src=url(m);try{await im.decode();M.W=im.naturalWid
 M.cw=Math.round(Math.max(90,M.W/14));M.pile={x:M.W*.05,y:M.H*.45};M.on=true;render();const r=$('#mv').getBoundingClientRect(),s=Math.min(r.width/M.W,(r.height-112)/M.H);M.z={s,x:(r.width-M.W*s)/2,y:0};draw()}
 function tf(){const w=$('#world');if(w)w.style.transform=`translate(${M.z.x}px,${M.z.y}px) scale(${M.z.s})`}
 function zoomAt(ns,cx,cy,ox,oy,os){ns=Math.min(4,Math.max(.05,ns));const wx=(cx-ox)/os,wy=(cy-oy)/os;M.z={s:ns,x:cx-wx*ns,y:cy-wy*ns};tf()}
-function draw(){const w=$('#world');if(!w)return;w.style.cssText=`width:${M.W}px;height:${M.H}px;--cw:${M.cw}px`;tf();const m=S.maps.find(x=>x.id==M.map);
+function draw(){const w=$('#world');if(!w)return;w.style.cssText=`width:${M.W}px;height:${M.H}px;--cw:${M.cw}px`;tf();const m=S.maps.find(x=>x.id==M.map)||(M.fld?{img:M.fld}:null);
 w.innerHTML=(m?`<img class="bg" src="${url(m)}">`:'')+M.zn.map(z=>`<div class="zn ${M.zs==z.k?'sl':''}" data-z="${z.k}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"><span>${esc(z.name)}</span>${M.zs==z.k?'<div class="zh"></div>':''}</div>`).join('')+`<div class="pile" data-p="1" style="left:${M.pile.x}px;top:${M.pile.y}px">${M.deck.length}</div>`+M.t.map(t=>`<div class="tc ${M.sel==t.k?'sl':''}" data-k="${t.k}" style="left:${t.x}px;top:${t.y}px;transform:rotate(${t.r}deg)">${t.f?'<div class="bk"></div>':`<img src="${url(card(t.id))}">`}${t.m?`<i>${t.m}</i>`:''}</div>`).join('');
 $('#hand').innerHTML=M.hand.map((id,i)=>`<img src="${url(card(id))}" class="${M.place==i?'sl':''}" data-h="${i}">`).join('')||'<span class="mu">Mão vazia · toque no deck para comprar</span>';
 const pv=card(M.pvw),bs=l=>l.map(([a,n])=>`<button data-a="m_${a}">${n}</button>`).join('');let h='';
@@ -151,8 +161,9 @@ if(pv)h+=`<div class="pvw"><img data-zoom="${pv.id}" src="${url(pv)}"><div class
 if(M.search)h+=`<div class="ov"><div class="md"><b>Deck (${M.deck.length}) · toque numa carta para enviá-la à mão</b><div class="g">${M.deck.map((id,i)=>`<div class="b"><img src="${url(card(id))}" data-s="${i}"><small>${esc(card(id).name)}</small></div>`).join('')}</div><div class="row"><button data-a="m_sclose">Fechar</button></div></div></div>`;
 if(M.log.length)h+=`<div class="ban">${esc(M.log[0])}</div>`;
 if(M.logv)h+=`<div class="ov"><div class="md"><b>Registro de ações</b>${M.log.map(x=>`<div class="mu">${esc(x)}</div>`).join('')||'<p class="mu">Nenhuma ação ainda.</p>'}<div class="row"><button data-a="m_lgx">Fechar</button></div></div></div>`;
+if(O.on)h+=ochalH()+ofieldH();
 if(M.nz)h+=`<div class="ov"><div class="md"><b>${M.nz=='new'?'Nova zona':'Renomear zona'}</b><div class="row"><input id="zn" placeholder="Nome (ex.: Cemitério)" value="${esc(M.nz=='edit'?M.zn.find(z=>z.k==M.zs)?.name:'')}"></div><div class="row"><button class="p" data-a="m_zok">Confirmar</button><button data-a="m_zcancel">Cancelar</button></div></div></div>`;
-if(M.dice)h+=`<div class="ov"><div class="md"><b>Dados e sorteios</b><div class="row"><input type="number" min="1" max="50" data-dq="1" value="${esc(M.dq)}"><select data-dt="1">${[4,6,8,10,12,20,100].map(n=>`<option value="${n}" ${M.dt==n?'selected':''}>D${n}</option>`).join('')}<option value="x" ${M.dt=='x'?'selected':''}>Outro</option></select>${M.dt=='x'?`<input type="number" min="2" data-xs="1" placeholder="Lados" value="${esc(M.xs)}">`:''}</div><div class="row"><button class="p" data-a="m_roll">Jogar dado</button><button data-a="m_coin">Cara ou coroa</button><button data-a="m_par">Par ou ímpar</button></div><p class="ok"><b>${esc(M.res)}</b></p><div class="row"><button data-a="m_dx">Fechar</button></div></div></div>`;
+if(M.dice)h+=`<div class="ov"><div class="md"><b>Dados e sorteios</b><div class="row"><input type="number" min="1" max="50" data-dq="1" value="${esc(M.dq)}"><select data-dt="1">${[4,6,8,10,12,20,100].map(n=>`<option value="${n}" ${M.dt==n?'selected':''}>D${n}</option>`).join('')}<option value="x" ${M.dt=='x'?'selected':''}>Outro</option></select>${M.dt=='x'?`<input type="number" min="2" data-xs="1" placeholder="Lados" value="${esc(M.xs)}">`:''}</div><div class="row"><button class="p" data-a="m_roll">Jogar dado</button><button data-a="m_coin">Cara ou coroa</button><button data-a="m_par">Par ou ímpar</button>${O.on?'<button data-a="m_rps">Pedra, papel e tesoura</button>':''}</div><p class="ok"><b>${esc(M.res)}</b></p><div class="row"><button data-a="m_dx">Fechar</button></div></div></div>`;
 if(M.place!=null)h+=`<div class="tl">Toque no campo para colocar a carta ${bs([['pcancel','Cancelar']])}</div>`;
 else if(M.menu)h+=`<div class="tl">${bs([['draw','Comprar'],['search','Procurar'],['bot','Comprar do fundo'],['shuf','Embaralhar'],['mclose','✕']])}</div>`;
 else if(M.zs!=null)h+=`<div class="tl"><span class="mu">Arraste o canto azul para redimensionar</span>${bs([['zbt',`Botão da zona: ${M.zn.find(z=>z.k==M.zs)?.bt?'ligado':'desligado'}`],['zren','Renomear'],['zdel','Excluir zona']])}</div>`;
@@ -190,13 +201,13 @@ if(G.pinch){if(P.size<2)return;const[a,b]=pts(),r=$('#mv').getBoundingClientRect
 else{const dx=e.clientX-G.sx,dy=e.clientY-G.sy;if(Math.hypot(dx,dy)>6)G.mv=1;if(!G.mv)return;
 if(G.it&&G.rs){G.o.w=Math.max(M.cw*.5,G.iw+dx/M.z.s);G.o.h=Math.max(M.cw*.5,G.ih+dy/M.z.s);G.it.style.width=G.o.w+'px';G.it.style.height=G.o.h+'px'}else if(G.it){G.o.x=G.ix+dx/M.z.s;G.o.y=G.iy+dy/M.z.s;G.it.style.left=G.o.x+'px';G.it.style.top=G.o.y+'px'}else{M.z.x=G.ox+dx;M.z.y=G.oy+dy;tf()}}});
 const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!G)return;if(G.pinch){if(P.size==0)G=null;return}
-if(P.size==0){const g=G;G=null;if(g.mv){if(g.it){if(g.it.dataset.k){snapZ(g.o);if(O.on)omove(g.o)}draw()}return}mtap(e,g)}};
+if(P.size==0){const g=G;G=null;if(g.mv){if(g.it){if(g.it.dataset.k){sfx('card');snapZ(g.o);if(O.on)omove(g.o)}else if(g.it.dataset.z&&O.on)ozu(g.o);draw()}return}mtap(e,g)}};
 document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 function snapZ(t){const cw=M.cw,ch=cw*88/63,cx=t.x+cw/2,cy=t.y+ch/2,z=[...M.zn].reverse().find(z=>cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h);if(z){t.x=z.x+z.w/2-cw/2;t.y=z.y+z.h/2-ch/2}}
 function mtap(e,g){const r=$('#mv').getBoundingClientRect();
 if(M.place!=null&&O.on)return oplace(e,r);
 if(M.place!=null){const id=M.hand.splice(M.place,1)[0];M.t.push({k:++M.k,id,x:(e.clientX-r.left-M.z.x)/M.z.s-M.cw/2,y:(e.clientY-r.top-M.z.y)/M.z.s-M.cw*88/126,r:0,f:M.pf?1:0,m:0});M.pf=false;snapZ(M.t[M.t.length-1]);M.sel=M.k;M.zs=null;M.pvw=id;M.place=null;return draw()}
-if(g.it){if(g.it.dataset.p){M.menu=!M.menu;M.sel=null;M.zs=null}else if(g.it.dataset.z){M.zs=+g.it.dataset.z;M.sel=null;M.menu=false}else{M.sel=g.it.dataset.k;M.zs=null;M.menu=false;M.pvw=M.t.find(t=>t.k==M.sel).id}}else{M.sel=null;M.zs=null;M.menu=false}draw()}
+if(g.it){if(g.it.dataset.p){M.menu=!M.menu;M.sel=null;M.zs=null}else if(g.it.dataset.z){M.zs=g.it.dataset.z;M.sel=null;M.menu=false}else{M.sel=g.it.dataset.k;M.zs=null;M.menu=false;M.pvw=M.t.find(t=>t.k==M.sel).id}}else{M.sel=null;M.zs=null;M.menu=false}draw()}
 document.addEventListener('wheel',e=>{if(!M.on||!e.target.closest('#mv'))return;e.preventDefault();const r=$('#mv').getBoundingClientRect();zoomAt(M.z.s*(e.deltaY<0?1.1:.9),e.clientX-r.left,e.clientY-r.top,M.z.x,M.z.y,M.z.s)},{passive:false});
 document.addEventListener('click',e=>{const h=e.target.closest('[data-h]'),s=e.target.closest('[data-s]');
 if(h){const i=+h.dataset.h,n=Date.now();if(M.hl===i&&n-M.ht<450){M.place=i;M.pf=false;M.hl=null;M.pvw=null;M.sel=null}else{M.hl=i;M.ht=n;M.pvw=M.hand[i]}draw()}
@@ -214,19 +225,21 @@ const oreg=c=>{if(c)OC[c.cid]={id:c.cid,name:c.name,type:c.type,hp:c.hp,atk:c.at
 const oitem=r=>{oreg(r.card);return{k:r.id,id:r.card?.cid,x:r.x,y:r.y,r:r.rot,f:r.down?1:0,m:r.mark}};
 function onv(){if(!O.sb)return `<div class="pn"><b>Online</b><p class="mu">${esc(O.msg||'Conectando…')}</p></div>`;const L=O.room;
 return `<div class="pn"><b>Seu nome</b><input data-on="name" placeholder="Seu nome" value="${esc(O.in.name)}"></div>`+(L?`<div class="pn"><b>Sala ${esc(L.name)}</b><div class="row" style="align-items:center"><span class="mu">Código:</span><span class="ok" style="font-size:26px;font-weight:700;letter-spacing:3px">${esc(L.code)}</span></div><p class="mu">Jogadores (${O.players.length}/${L.max||'?'}): ${O.players.map(p=>esc(p.name)).join(', ')}</p><select data-md="1"><option value="">Escolha o deck…</option>${S.decks.map(d=>`<option value="${d.id}" ${M.did==d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="row"><button class="p" data-a="o_load">Carregar deck e abrir mesa</button><button data-a="o_open">Abrir mesa</button><button class="d" data-a="o_leave">Sair da sala</button></div></div>`:`<div class="pn"><b>Criar sala</b><div class="row"><input data-on="rname" placeholder="Nome da sala" value="${esc(O.in.rname)}"><select data-on="rmax">${[2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${O.in.rmax==n?'selected':''}>${n} jogadores</option>`).join('')}</select><button class="p" data-a="o_create">Criar</button></div></div><div class="pn"><b>Entrar com código</b><div class="row"><input data-on="code" placeholder="Código da sala" value="${esc(O.in.code)}"><button class="p" data-a="o_join">Entrar</button></div></div>`)+`<p class="ok">${esc(O.msg)}</p>`}
-async function oplayers(){const{data}=await sb.from('room_players').select('user_id,name,life,joined_at').eq('room_id',O.id).order('joined_at');O.players=data||[];O.players.slice(0,2).forEach((p,i)=>{M.l[i]=p.life??'';const el=$('#l'+i);if(el&&document.activeElement!==el)el.value=M.l[i]});if(!O.on&&S.tab=='onl')render()}
+async function oplayers(){const{data}=await sb.from('room_players').select('user_id,name,life,joined_at').eq('room_id',O.id).order('joined_at');O.players=data||[];O.players.slice(0,2).forEach((p,i)=>{M.l[i]=p.life??'';const ln=$('#ln'+i);if(ln)ln.textContent=p.name;const el=$('#l'+i);if(el&&document.activeElement!==el)el.value=M.l[i]});if(!O.on&&S.tab=='onl')render()}
 async function osync(){const h=await sb.from('hands').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),d=await sb.from('decks_live').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),hc=h.data?.cards||[];hc.forEach(oreg);M.hand=hc.map(c=>c.cid);M.deck=new Array((d.data?.cards||[]).length).fill(null)}
 function osub(){O.ch=sb.channel('room-'+O.id)
-.on('postgres_changes',{event:'*',schema:'public',table:'table_items',filter:'room_id=eq.'+O.id},p=>{if(p.eventType=='DELETE')M.t=M.t.filter(x=>x.k!=p.old.id);else{const n=oitem(p.new),k=M.t.findIndex(x=>x.k==n.k);if(k<0)M.t.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.t[k]=n}if(M.sel&&!M.t.find(x=>x.k==M.sel))M.sel=null;if(!G)draw()})
+.on('postgres_changes',{event:'*',schema:'public',table:'table_items',filter:'room_id=eq.'+O.id},p=>{if(p.eventType=='DELETE'){M.t=M.t.filter(x=>x.k!=p.old.id);M.zn=M.zn.filter(x=>x.k!=p.old.id)}else if(p.new.kind=='zone'){const n=oz(p.new),k=M.zn.findIndex(x=>x.k==n.k);if(k<0)M.zn.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.zn[k]=n}else{const n=oitem(p.new),k=M.t.findIndex(x=>x.k==n.k);if(k<0)M.t.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.t[k]=n}if(M.sel&&!M.t.find(x=>x.k==M.sel))M.sel=null;if(M.zs&&!M.zn.find(x=>x.k==M.zs))M.zs=null;if(!G)draw()})
 .on('postgres_changes',{event:'INSERT',schema:'public',table:'events',filter:'room_id=eq.'+O.id},p=>{M.log.unshift(new Date(p.new.created_at).toLocaleTimeString('pt-BR')+' · '+p.new.text);M.log.length=Math.min(M.log.length,60);draw()})
 .on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+O.id},()=>oplayers())
+.on('postgres_changes',{event:'*',schema:'public',table:'challenges',filter:'room_id=eq.'+O.id},p=>{if(p.eventType!='DELETE')ochal(p.new)})
+.on('postgres_changes',{event:'UPDATE',schema:'public',table:'rooms',filter:'id=eq.'+O.id},p=>ofield(p.new.field_url))
 .subscribe()}
 async function oopen(){S.tab='mesa';O.on=true;Object.assign(M,{on:true,W:1600,H:1000,map:null,cw:114,pile:{x:80,y:450},t:[],zn:[],log:[],sel:null,place:null,pvw:null,menu:false,search:false,dice:false,zs:null,res:'',msg:''});
 render();const r=$('#mv').getBoundingClientRect(),s=Math.min(r.width/M.W,(r.height-112)/M.H);M.z={s,x:(r.width-M.W*s)/2,y:0};
-await osync();const it=await sb.from('table_items').select('*').eq('room_id',O.id);M.t=(it.data||[]).map(oitem);
+await osync();const it=await sb.from('table_items').select('*').eq('room_id',O.id);const al=it.data||[];M.t=al.filter(r=>r.kind=='card').map(oitem);M.zn=al.filter(r=>r.kind=='zone').map(oz);
 const ev=await sb.from('events').select('text,created_at').eq('room_id',O.id).order('id',{ascending:false}).limit(30);M.log=(ev.data||[]).map(e=>new Date(e.created_at).toLocaleTimeString('pt-BR')+' · '+e.text);
-await oplayers();if(O.ch)sb.removeChannel(O.ch);osub();draw()}
-async function shrink(b){const im=await createImageBitmap(b),s=Math.min(1,700/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+await oplayers();const rm=await sb.from('rooms').select('field_url').eq('id',O.id).maybeSingle();await ofield(rm.data?.field_url);O.cx=null;O.cl=null;const ch=await sb.from('challenges').select('*').eq('room_id',O.id).in('state',['pending','choosing']).order('created_at',{ascending:false}).limit(1);if(ch.data?.[0])await ochal(ch.data[0]);if(O.ch)sb.removeChannel(O.ch);osub();draw()}
+async function shrink(b,mh=700){const im=await createImageBitmap(b),s=Math.min(1,mh/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
 async function oload(){const dk=S.decks.find(x=>x.id==M.did);if(!dk)throw new Error('Escolha um deck.');const ids=Object.keys(dk.cards).filter(card);if(!ids.length)throw new Error('Deck vazio.');const urls={};let n=0;
 for(const id of ids){O.msg=`Enviando imagens ${++n}/${ids.length}…`;render();const c=card(id),b=await shrink(c.blob),path=`${O.uid}/${O.room.code}/${id}.jpg`,u=await sb.storage.from('cards').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;urls[id]=sb.storage.from('cards').getPublicUrl(path).data.publicUrl}
 const arr=[];for(const id of ids){const c=card(id);for(let i=0;i<dk.cards[id];i++)arr.push({cid:crypto.randomUUID(),name:c.name,type:c.type,hp:c.hp,atk:c.atk,def:c.def,desc:c.desc,img:urls[id]})}
@@ -238,7 +251,7 @@ else if(a=='o_join'){const d=await R('join_room',{p_code:O.in.code||'',p_player:
 else if(a=='o_leave'){if(O.ch)sb.removeChannel(O.ch);O.ch=null;O.room=null;O.id=null;O.players=[]}
 else if(a=='o_load')await oload();else if(a=='o_open')await oopen();
 }catch(e){O.msg=e.message||'Erro'}render()}
-async function up1(t,pt){const{error}=await sb.from('table_items').update(pt).eq('id',t.k);if(error)throw error;if('rot'in pt)t.r=pt.rot;if('mark'in pt)t.m=pt.mark}
+async function up1(t,pt){const{error}=await sb.from('table_items').update(pt).eq('id',t.k);if(error)throw error;if('rot'in pt)t.r=pt.rot;if('mark'in pt)t.m=pt.mark;if('x'in pt){t.x=pt.x;t.y=pt.y}}
 function omove(o){sb.from('table_items').update({x:o.x,y:o.y}).eq('id',o.k).then(()=>{})}
 function olife(q){const pl=O.players[q];if(pl)sb.from('room_players').update({life:M.l[q]}).eq('room_id',O.id).eq('user_id',pl.user_id).then(()=>{})}
 async function opick(cid){try{await R('pick_card',{p_room:O.id,p_cid:cid});await osync()}catch(e){M.msg=e.message}M.search=false;draw()}
@@ -250,8 +263,16 @@ if(a=='m_draw'||a=='m_bot'){await R('draw_card',{...p,p_bottom:a=='m_bot'});awai
 else if(a=='m_shuf')await R('shuffle_deck',p);
 else if(a=='m_search'){const d=await R('search_deck',p);d.forEach(oreg);M.deck=d.map(c=>c.cid);M.search=true}
 else if(a=='m_roll')M.res=await R('roll',{...p,p_kind:'dice',p_count:+M.dq||1,p_sides:M.dt=='x'?+M.xs||2:+M.dt});
-else if(a=='m_coin'||a=='m_par')M.res=await R('roll',{...p,p_kind:a=='m_coin'?'coin':'parimpar'});
-else if(a=='m_zone')M.msg='Zonas ainda não funcionam online.';
+else if(a=='m_zok'){const nm=$('#zn').value.trim()||'Zona';if(M.nz=='edit'){const z=M.zn.find(z=>z.k==M.zs);if(z){await sbq(sb.from('table_items').update({label:nm}).eq('id',z.k));z.name=nm}}else{const b=$('#mv').getBoundingClientRect(),w=M.cw*1.6,h=M.cw*88/63*1.25;await sbq(sb.from('table_items').insert({room_id:O.id,owner:O.uid,kind:'zone',label:nm,w,h,x:(b.width/2-M.z.x)/M.z.s-w/2,y:(b.height/2-M.z.y)/M.z.s-h/2}))}M.nz=null}
+else if(a=='m_zdel'){await sbq(sb.from('table_items').delete().eq('id',M.zs));M.zn=M.zn.filter(z=>z.k!=M.zs);M.zs=null}
+else if(a=='m_zbt'){const z=M.zn.find(z=>z.k==M.zs);if(z){await sbq(sb.from('table_items').update({btn:!z.bt}).eq('id',z.k));z.bt=!z.bt}}
+else if(a=='m_goz'&&t){const z=M.zn.find(z=>z.k==i);if(z)await up1(t,{x:z.x+z.w/2-M.cw/2,y:z.y+z.h/2-M.cw*88/126})}
+else if(a=='m_coin'||a=='m_par'||a=='m_rps')await ochallenge(a=='m_coin'?'coin':a=='m_par'?'parimpar':'rps');
+else if(a=='m_ans')await R('challenge_answer',{p_id:O.cl.id,p_accept:i=='1'});
+else if(a=='m_cpick'){await R('challenge_pick',{p_id:O.cl.id,p_pick:i});O.mypick=i}
+else if(a=='m_cok')await R('challenge_confirm',{p_id:O.cl.id});
+else if(a=='m_cx')O.cx=O.cl?.id;
+else if(a=='m_field')M.fm=true;else if(a=='m_fx')M.fm=false;else if(a=='m_fpick')await ofieldset(i);
 else if(a=='m_lm'){const[q,dl]=i.split(':');M.l[q]=String((+M.l[q]||0)+ +dl);$('#l'+q).value=M.l[q];olife(+q)}
 else if(t&&a=='m_flip')await R('flip_item',{p_item:t.k});
 else if(t&&(a=='m_r90'||a=='m_r180'))await up1(t,{rot:(t.r+(a=='m_r90'?90:180))%360});
@@ -260,8 +281,33 @@ else if(t&&['m_hand','m_top','m_bottom'].includes(a)){await R('return_item',{p_i
 else return false;
 }catch(e){M.msg=e.message||'Erro'}
 draw();return true}
+const sbq=async q=>{const{error}=await q;if(error)throw error};
+const oz=r=>({k:r.id,name:r.label||'Zona',x:r.x,y:r.y,w:r.w,h:r.h,bt:r.btn});
+function ozu(o){sb.from('table_items').update({x:o.x,y:o.y,w:o.w,h:o.h}).eq('id',o.k).then(()=>{})}
+async function ofield(u){M.fld=u||null;if(u){try{const im=new Image();im.src=u;await im.decode();M.W=im.naturalWidth;M.H=im.naturalHeight}catch(e){}}else{M.W=1600;M.H=1000}M.cw=Math.round(Math.max(90,M.W/14));const r=$('#mv')?.getBoundingClientRect();if(r){const s=Math.min(r.width/M.W,(r.height-112)/M.H);M.z={s,x:(r.width-M.W*s)/2,y:0}}draw()}
+async function ofieldset(id){M.fm=false;if(!id){await R('set_field',{p_room:O.id,p_url:null});return}const m=S.maps.find(x=>x.id==id);if(!m)return;M.msg='Enviando campo…';draw();const b=await shrink(m.blob,1400),path=`${O.uid}/${O.room.code}/field-${Date.now()}.jpg`,u=await sb.storage.from('cards').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;await R('set_field',{p_room:O.id,p_url:sb.storage.from('cards').getPublicUrl(path).data.publicUrl});M.msg=''}
+function ofieldH(){if(!M.fm)return'';return `<div class="ov"><div class="md"><b>Escolher campo (enviado para todos)</b>${S.maps.map(m=>`<div class="ct" data-a="m_fpick" data-i="${m.id}"><img src="${url(m)}"><span>${esc(m.name)}</span></div>`).join('')||'<p class="mu">Nenhum campo salvo. Saia da mesa, abra a aba Mesa e salve um campo.</p>'}<div class="row"><button data-a="m_fpick" data-i="">Sem campo</button><button data-a="m_fx">Fechar</button></div></div></div>`}
+async function ochal(c){if(O.cx==c.id)return;O.cl=c;if(c.state=='choosing'){const r=await sb.from('challenge_picks').select('pick').eq('challenge_id',c.id).maybeSingle();O.mypick=r.data?.pick||null}else if(c.state=='pending')O.mypick=null;draw()}
+async function ochallenge(kind){const o=O.players.find(p=>p.user_id!=O.uid);if(!o)throw new Error('Não há oponente na sala.');O.cx=null;M.dice=false;await R('challenge_create',{p_room:O.id,p_kind:kind,p_opp:o.user_id})}
+function ochalH(){const c=O.cl;if(!c||O.cx==c.id)return'';const pn=u=>esc(O.players.find(p=>p.user_id==u)?.name||'Jogador'),kn={coin:'Cara ou coroa',parimpar:'Par ou ímpar',rps:'Pedra, papel e tesoura'}[c.kind],iP=c.proposer==O.uid,mine=iP?c.ok_p:c.ok_o,theirs=iP?c.ok_o:c.ok_p,oth=pn(iP?c.opponent:c.proposer),opts={coin:[['cara','Cara'],['coroa','Coroa']],parimpar:[['par','Par'],['impar','Ímpar']],rps:[['pedra','Pedra'],['papel','Papel'],['tesoura','Tesoura']]}[c.kind];let b='';
+if(c.state=='pending')b=iP?`<p>Aguardando ${oth} aceitar o desafio…</p><div class="row"><button data-a="m_cx">Fechar</button></div>`:`<p>${oth} te desafiou.</p><div class="row"><button class="p" data-a="m_ans" data-i="1">Aceitar</button><button class="d" data-a="m_ans" data-i="0">Recusar</button></div>`;
+else if(c.state=='choosing')b=`<p>Escolha e confirme. O resultado só aparece quando os dois confirmarem.</p><div class="row">${opts.map(([v,n])=>`<button class="${O.mypick==v?'p':''}" data-a="m_cpick" data-i="${v}">${n}</button>`).join('')}</div><div class="row"><button class="p" data-a="m_cok" ${O.mypick&&!mine?'':'disabled'}>${mine?'Confirmado ✓':'Confirmar'}</button></div><p class="mu">${theirs?oth+' já confirmou.':'Aguardando '+oth+'…'}</p>`;
+else if(c.state=='done')b=`<p class="ok"><b>${esc(c.result)}</b></p><div class="row"><button data-a="m_cx">Fechar</button></div>`;
+else b='<p>Desafio recusado ou cancelado.</p><div class="row"><button data-a="m_cx">Fechar</button></div>';
+return `<div class="ov"><div class="md"><b>${kn}</b>${b}</div></div>`}
 (async()=>{try{if(!window.supabase)throw new Error('biblioteca do Supabase não carregou (sem internet?)');sb=window.supabase.createClient(SB_URL,SB_KEY);let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}O.uid=session.user.id;O.sb=true}catch(e){O.msg='Online indisponível: '+(e.message||e)}if(S.tab=='onl')render()})();
+/* ===== SOM / CONFIG ===== */
+const AU={ctx:null,sv:.5,mv:.3,sc:1,th:'',mus:false,want:false};let MU=null,CT;
+function ac(){if(!AU.ctx)AU.ctx=new(window.AudioContext||window.webkitAudioContext)();if(AU.ctx.state=='suspended')AU.ctx.resume();return AU.ctx}
+function tone(f,d,ty,v,t0,dest){const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(t0||0);o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||c.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(k){if(AU.sv<=0)return;try{const v=AU.sv*.25;if(k=='card'){tone(300,.05,'square',v*.5);tone(520,.08,'triangle',v,.04)}else if(k=='ok'){tone(660,.08,'triangle',v);tone(990,.14,'triangle',v,.08)}else tone(880,.05,'triangle',v)}catch(e){}}
+function music(on){AU.mus=on;try{const c=ac();if(!on){if(MU){clearInterval(MU.t);MU.g.gain.linearRampToValueAtTime(.0001,c.currentTime+.4);MU=null}return}if(MU)return;const g=c.createGain();g.gain.value=AU.mv*.12;g.connect(c.destination);const sc=[0,3,5,7,10,12,15,17];let i=0;const step=()=>{const f=110*Math.pow(2,sc[Math.floor(Math.random()*sc.length)]/12)*(Math.random()<.3?2:1);tone(f,2.4,'sine',1,0,g);if(i%4==0)tone(55*Math.pow(2,sc[(i/4)%3]/12),4,'triangle',.8,0,g);i++};step();MU={g,t:setInterval(step,900)}}catch(e){}}
+function cfgsave(){clearTimeout(CT);CT=setTimeout(()=>put('meta',{id:'cfg',sv:AU.sv,mv:AU.mv,sc:AU.sc,th:AU.th,mus:AU.mus}),300)}
+function cfgapply(){if(AU.th)document.documentElement.dataset.theme=AU.th;else delete document.documentElement.dataset.theme;$('main').style.zoom=S.tab=='mesa'?1:AU.sc}
+function cfgset(k,v){if(k=='th')AU.th=v;else AU[k]=v/100;if(k=='mv'&&MU)MU.g.gain.value=AU.mv*.12;const e=$('#v_'+k);if(e&&k!='th')e.textContent=Math.round(AU[k]*100)+'%';cfgapply();cfgsave();if(k=='sv')sfx('ok')}
+function cfgv(){const sl=(k,l,mn,mx,st)=>`<label class="mu">${l}: <b id="v_${k}">${Math.round(AU[k]*100)}%</b><input type="range" min="${mn}" max="${mx}" step="${st}" value="${Math.round(AU[k]*100)}" data-set="${k}"></label>`;
+return `<div class="pn"><b>Som</b>${sl('sv','Efeitos sonoros',0,100,5)}${sl('mv','Volume da música',0,100,5)}<div class="row"><button data-a="mus">${AU.mus?'Pausar música':'Tocar música'}</button></div></div><div class="pn"><b>Tela</b>${sl('sc','Tamanho da interface',80,140,5)}<select data-set="th"><option value="">Tema do aparelho</option><option value="dark" ${AU.th=='dark'?'selected':''}>Escuro</option><option value="light" ${AU.th=='light'?'selected':''}>Claro</option></select></div>`}
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(S.tab=='lib'&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
-(async()=>{const d=await DBp;S.nodb=!d;S.cards=await all('cards');S.cats=await all('cats');S.decks=await all('decks');const mt=await all('meta');S.fields=(mt.find(m=>m.id=='fields')||{}).list||[];S.maps=mt.filter(m=>m.id.startsWith('map:'));render()})();
+(async()=>{const d=await DBp;S.nodb=!d;S.cards=await all('cards');S.cats=await all('cats');S.decks=await all('decks');const mt=await all('meta');S.fields=(mt.find(m=>m.id=='fields')||{}).list||[];S.maps=mt.filter(m=>m.id.startsWith('map:'));const cf=mt.find(m=>m.id=='cfg');if(cf){Object.assign(AU,cf);AU.want=!!cf.mus}cfgapply();render()})();
 </script></body></html>
