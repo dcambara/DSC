@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>DSC – Duel System Creator</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='8' font-size='8'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#eef1fa;--pn:#fff;--tx:#161a33;--mu:#68708f;--ac:#0a7fb8;--ac2:#6a3fd1;--bd:#cdd3ea;--dg:#c62f4a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060b1c;--pn:#0e1630;--tx:#e6edff;--mu:#8a95bd;--ac:#38d0ff;--ac2:#9b6bff;--bd:#223062;--dg:#ff5a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060b1c;--pn:#0e1630;--tx:#e6edff;--mu:#8a95bd;--ac:#38d0ff;--ac2:#9b6bff;--bd:#223062;--dg:#ff5a78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;touch-action:manipulation}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--pn);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{margin:0;font-size:18px;letter-spacing:.5px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--pn);border:1px solid var(--bd);border-radius:7px;padding:6px 11px;cursor:pointer}
+button.p,nav button.on{background:var(--ac);border-color:var(--ac);color:#04121f;font-weight:600}
+button.d{color:var(--dg);border-color:var(--dg)}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:6px 8px;width:100%}
+main{padding:12px;max-width:1300px;margin:auto}
+.w{display:grid;gap:12px;grid-template-columns:1fr}.w3{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:800px){.w{grid-template-columns:230px 1fr}}@media(min-width:960px){.w3{grid-template-columns:1fr 250px 1fr}}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:12px}
+.pn>b,.side>b{display:block;margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.g img,.th img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:5px;cursor:pointer;border:1px solid var(--bd);display:block}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin:6px 0}
+.b{position:relative}.b i{position:absolute;right:3px;top:3px;background:var(--ac2);color:#fff;font:600 11px sans-serif;border-radius:9px;padding:1px 6px;font-style:normal}
+.b small{display:block;font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:7px;cursor:pointer}.ct.on{background:var(--bg);outline:1px solid var(--ac)}
+.ct img{width:22px;height:22px;border-radius:5px;object-fit:cover}.ct i{width:22px;text-align:center;color:var(--mu)}.ct span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct small{color:var(--mu)}.ct button{padding:0 6px;border:0;color:var(--dg)}.ct button.e{color:var(--ac)}
+.drop{display:block;border:2px dashed var(--ac);border-radius:10px;padding:16px;text-align:center;cursor:pointer;color:var(--mu)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:6px}.fm .fw{grid-column:1/-1}
+.row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.row>input,.row>select{flex:1;min-width:110px;width:auto}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.md{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto}
+.md img.big{width:min(100%,260px);display:block;margin:0 auto 10px;border-radius:8px}
+.mu{color:var(--mu)}.ok{color:var(--ac)}.big{width:100%}
+.pv img{width:100%;border-radius:8px;display:block;margin-bottom:8px}
+.mv{position:fixed;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top,0px));overflow:hidden;touch-action:none;background:#02050f;user-select:none;-webkit-user-select:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;background:#0b1330}.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tc,.pile{position:absolute;width:var(--cw);aspect-ratio:63/88;cursor:grab}.tc img{width:100%;display:block;pointer-events:none;border-radius:6px}
+.bk,.pile{border-radius:6px;background:linear-gradient(135deg,#1b2a6b,#6a3fd1);border:2px solid #38d0ff}.bk{width:100%;height:100%}
+.pile{display:flex;align-items:center;justify-content:center;color:#fff;font:700 calc(var(--cw)/3) sans-serif}.sl{outline:4px solid #38d0ff}
+.tc i{position:absolute;right:-8px;top:-8px;background:#e0334f;color:#fff;border-radius:50%;min-width:calc(var(--cw)/4);height:calc(var(--cw)/4);display:flex;align-items:center;justify-content:center;font:700 calc(var(--cw)/6) sans-serif}
+.zb{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:3;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 160px)}
+.hud{position:absolute;right:8px;top:92px;z-index:3;display:flex;flex-direction:column;gap:4px;background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:4px}.hud div{display:flex;gap:4px;align-items:center}.hud input{width:58px;text-align:center;padding:3px}.hud button{padding:2px 9px}
+.zn{position:absolute;border:2px dashed #38d0ff;background:#38d0ff22;border-radius:8px;cursor:grab}.zn span{position:absolute;left:6px;top:4px;color:#d6f4ff;font:600 calc(var(--cw)/7) sans-serif;pointer-events:none}.zh{position:absolute;right:-3px;bottom:-3px;width:calc(var(--cw)/3);height:calc(var(--cw)/3);background:#38d0ff;border-radius:6px 0 8px 0;cursor:nwse-resize}
+.tl{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:6px;max-width:96%;z-index:3}
+.pvw{position:absolute;left:8px;top:8px;width:140px;background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:5px;z-index:3}.pvw img{width:100%;border-radius:5px;display:block}
+#hand{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;overflow-x:auto;background:#000b;min-height:112px;align-items:flex-end;z-index:3;touch-action:pan-x}
+#hand img{height:96px;aspect-ratio:63/88;border-radius:5px;flex:none;cursor:pointer}#hand img.sl{transform:translateY(-8px);outline-width:3px}
+.ban{position:absolute;left:8px;right:8px;bottom:118px;text-align:center;background:#000c;color:#fff;border:1px solid #38d0ff;border-radius:8px;padding:3px 8px;z-index:3;font-size:13px;pointer-events:none}
+</style></head><body>
+<header><h1>DSC</h1><nav><button data-a="tab" data-i="lib">Biblioteca</button><button data-a="tab" data-i="deck">Deck</button><button data-a="tab" data-i="mesa">Mesa</button><button data-a="tab" data-i="onl">Online</button></nav><span class="mu" style="margin-left:auto" id="st"></span></header>
+<main id="app"></main><div id="lb"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DBp=new Promise(r=>{try{const q=indexedDB.open('dsc',1);q.onupgradeneeded=()=>{for(const s of['cards','cats','decks','meta'])q.result.createObjectStore(s,{keyPath:'id'})};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const put=(s,o)=>DBp.then(d=>d&&new Promise(r=>{const t=d.transaction(s,'readwrite');t.objectStore(s).put(o);t.oncomplete=t.onerror=r}));
+const del=(s,id)=>DBp.then(d=>d&&new Promise(r=>{const t=d.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=t.onerror=r}));
+const all=s=>DBp.then(d=>d?new Promise(r=>{const q=d.transaction(s).objectStore(s).getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}):[]);
+const S={cards:[],cats:[],decks:[],fields:[],tab:'lib',cat:'all',sel:null,pend:[],pv:null,dc:'all',q:'',f:{cf:{}},deck:{id:null,name:'',cover:null,cards:{}},msg:'',ask:null,nodb:false};
+const OC={},U={},url=o=>o.img||(o.blob?(U[o.id]||(U[o.id]=URL.createObjectURL(o.blob))):'');
+const card=id=>S.cards.find(c=>c.id==id)||OC[id],cat=id=>S.cats.find(c=>c.id==id),cn=id=>cat(id)?.name||'Raiz';
+const inCat=(c,id)=>id=='all'||(id=='root'?!c.cat:c.cat==id);
+const total=()=>Object.values(S.deck.cards).reduce((a,b)=>a+b,0);
+function grid(dk){const q=S.q.toLowerCase(),l=S.cards.filter(c=>inCat(c,dk?S.dc:S.cat)&&(!q||(c.name+' '+c.type+' '+Object.values(c.cf||{}).join(' ')).toLowerCase().includes(q)));
+return l.length?`<div class="g">${l.map(c=>`<div class="b"><img src="${url(c)}" alt="${esc(c.name)}" data-a="${dk?'pv':'open'}" data-i="${c.id}" ${dk?`data-d="add" data-j="${c.id}"`:''}><small>${esc(c.name)}</small></div>`).join('')}</div>`:'<p class="mu">Nenhuma carta aqui ainda.</p>'}
+function side(){const ids=[['all','Todas as cartas'],['root','Raiz'],...S.cats.map(c=>[c.id,c.name])];
+return `<div class="pn side"><b>Catálogos</b>${ids.map(([id,n])=>{const c=cat(id);return `<div class="ct ${S.cat==id?'on':''}" data-a="cat" data-i="${id}">${c?.blob?`<img src="${url(c)}">`:'<i>▣</i>'}<span>${esc(n)}</span><small>${S.cards.filter(x=>inCat(x,id)).length}</small>${c?`<button class="e" data-a="editcat" data-i="${id}" title="Editar catálogo">✎</button><button data-a="delcat" data-i="${id}" title="Excluir catálogo">✕</button>`:''}</div>`}).join('')}
+<div class="row"><input id="cn" placeholder="Novo catálogo"><input id="ci" type="file" accept="image/*" title="Ícone"><button class="p" data-a="newcat">Criar</button></div></div>`}
+const inp=(k,ph,t='text')=>`<input data-f="${k}" type="${t}" placeholder="${ph}" value="${esc(S.f[k])}">`;
+function lib(){return `<div class="w">${side()}<div><div class="pn"><b>Adicionar cartas</b><label class="drop" id="dz">Toque para escolher imagens ou arraste para cá<input type="file" id="fi" accept="image/*" multiple hidden></label>
+${S.pend.length?`<div class="th">${S.pend.map(p=>`<img src="${p.url}">`).join('')}</div><div class="fm">${inp('name','Nome (opcional)')}${inp('type','Tipo')}${inp('hp','HP')}${inp('atk','ATK')}${inp('def','DEF')}
+${S.fields.map(n=>`<input data-f="cf:${esc(n)}" placeholder="${esc(n)}" value="${esc(S.f.cf[n])}">`).join('')}<textarea class="fw" data-f="desc" placeholder="Descrição" rows="2">${esc(S.f.desc)}</textarea></div>
+<div class="row"><input id="nf" placeholder="Nome do campo de procura (ex.: Raridade)"><button data-a="addfield">+ Campo de procura</button></div>
+<div class="row"><select data-f="cat"><option value="">Raiz</option>${S.cats.map(c=>`<option value="${c.id}" ${S.f.cat==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><button class="p" data-a="add">Adicionar ${S.pend.length} carta(s)</button></div>`:`<div class="row"><input id="nf" placeholder="Campo de procura (ex.: Raridade)"><button data-a="addfield">+ Campo de procura</button></div>`}
+<p class="ok">${esc(S.msg)}</p></div>
+<div class="pn"><b>Coleção · ${esc(S.cat=='all'?'Todas':cn(S.cat))}</b><input id="q" placeholder="Pesquisar por nome, tipo ou campos" value="${esc(S.q)}" style="margin-bottom:8px"><div id="g">${grid(0)}</div></div></div></div>`}
+function dk(){const d=S.deck,pv=card(S.pv),cnt={};for(const id in d.cards){const c=card(id);if(c){const n=cn(c.cat);cnt[n]=(cnt[n]||0)+d.cards[id]}}
+return `<div class="w3"><div class="pn"><b>Biblioteca</b><select data-dc="1" style="margin-bottom:6px"><option value="all">Todas as cartas</option><option value="root" ${S.dc=='root'?'selected':''}>Raiz</option>${S.cats.map(c=>`<option value="${c.id}" ${S.dc==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><input id="q" placeholder="Pesquisar" value="${esc(S.q)}" style="margin-bottom:8px"><div id="g">${grid(1)}</div><p class="mu">Um toque: ampliar · duplo toque: adicionar</p></div>
+<div class="pn pv"><b>Carta</b>${pv?`<img data-zoom="${pv.id}" src="${url(pv)}"><div><b>${esc(pv.name)}</b></div><div class="mu">${esc(cn(pv.cat))}${pv.type?' · '+esc(pv.type):''} ${['hp','atk','def'].filter(k=>pv[k]).map(k=>k.toUpperCase()+' '+esc(pv[k])).join(' ')}</div><p>${esc(pv.desc)}</p><div class="row"><button data-a="add" data-i="${pv.id}">+ no deck</button><button data-a="rem" data-i="${pv.id}">− do deck</button><button data-a="cover" data-i="${pv.id}">Usar como capa</button></div>`:'<p class="mu">Selecione uma carta.</p>'}</div>
+<div class="pn"><b>Deck · ${total()} cartas</b><div class="row"><input data-dn="1" placeholder="Nome do deck" value="${esc(d.name)}"><button class="p" data-a="savedeck">Salvar</button></div>
+<div class="row"><select data-ld="1"><option value="">Carregar deck salvo…</option>${S.decks.map(x=>`<option value="${x.id}" ${d.id==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button data-a="newdeck">Novo</button>${d.id?'<button class="d" data-a="deldeck">Excluir</button>':''}</div>
+<p class="ok">${esc(S.msg)}</p>${Object.keys(cnt).map(n=>`<div class="mu">${esc(n)}: ${cnt[n]} cartas</div>`).join('')}
+${d.cover&&card(d.cover)?`<div class="row mu" style="align-items:center"><img src="${url(card(d.cover))}" style="width:34px;border-radius:4px"> capa do deck</div>`:''}
+<div class="g" style="margin-top:8px">${Object.keys(d.cards).filter(card).map(id=>`<div class="b"><img src="${url(card(id))}" data-a="pv" data-i="${id}" data-d="rem" data-j="${id}"><i>×${d.cards[id]}</i></div>`).join('')}</div><p class="mu">Duplo toque numa carta do deck: retirar uma cópia</p></div></div>`}
+function ov(){let h='';const c=card(S.sel);
+if(S.ask)h=`<div class="ov"><div class="md"><p>${esc(S.ask.msg)}</p><div class="row"><button class="d" data-a="yes">Confirmar</button><button data-a="no">Cancelar</button></div></div></div>`;
+else if(S.ec&&cat(S.ec))h=`<div class="ov"><div class="md"><b>Editar catálogo</b><div class="row"><input id="en" placeholder="Nome do catálogo" value="${esc(cat(S.ec).name)}"></div><div class="row">${cat(S.ec).blob?`<img src="${url(cat(S.ec))}" style="width:40px;height:40px;border-radius:6px;object-fit:cover">`:'<span class="mu">Sem imagem</span>'}<input id="ei" type="file" accept="image/*"></div><div class="row"><button class="p" data-a="savecat">Salvar</button>${cat(S.ec).blob?'<button class="d" data-a="rmicon">Remover imagem</button>':''}<button data-a="cancelcat">Cancelar</button></div></div></div>`;
+else if(c)h=`<div class="ov"><div class="md"><img class="big" data-zoom="${c.id}" src="${url(c)}"><div class="fm"><label class="mu fw">Nome<input data-ce="name" value="${esc(c.name)}"></label><label class="mu">Tipo<input data-ce="type" value="${esc(c.type)}"></label><label class="mu">HP<input data-ce="hp" value="${esc(c.hp)}"></label><label class="mu">ATK<input data-ce="atk" value="${esc(c.atk)}"></label><label class="mu">DEF<input data-ce="def" value="${esc(c.def)}"></label>${S.fields.map(n=>`<label class="mu">${esc(n)}<input data-cf="${esc(n)}" value="${esc((c.cf||{})[n])}"></label>`).join('')}<label class="mu fw">Descrição<textarea data-ce="desc" rows="3">${esc(c.desc)}</textarea></label></div><div class="row"><input id="nf2" placeholder="Novo campo de procura (ex.: Raridade)"><button data-a="addfield2">+ Campo de procura</button></div><p class="ok">Alterações salvas automaticamente.</p>
+<div class="row"><select data-mv="${c.id}"><option value="">Raiz</option>${S.cats.map(k=>`<option value="${k.id}" ${c.cat==k.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select></div>
+<div class="row"><label class="drop" style="padding:6px 10px;flex:1">Trocar imagem<input type="file" id="ri" accept="image/*" hidden></label><button class="d" data-a="delcard" data-i="${c.id}">Excluir</button><button data-a="close">Voltar</button></div></div></div>`;return h}
+function render(){$('#app').innerHTML=(S.tab=='lib'?lib():S.tab=='deck'?dk():S.tab=='onl'?onv():ms())+ov();if(S.tab=='mesa'&&M.on)draw();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i==S.tab));$('#st').textContent=S.nodb?'Sem armazenamento: nada será salvo':''}
+const saveDeck=d=>put('decks',{id:d.id,name:d.name,cover:d.cover,cards:d.cards});
+const addC=id=>{S.deck.cards[id]=(S.deck.cards[id]||0)+1;if(!S.deck.cover)S.deck.cover=id;render()};
+const remC=id=>{if(!S.deck.cards[id])return;if(--S.deck.cards[id]<=0){delete S.deck.cards[id];if(S.deck.cover==id)S.deck.cover=Object.keys(S.deck.cards)[0]||null}render()};
+const confirmA=(msg,ok)=>{S.ask={msg,ok};render()};
+const addFiles=fs=>{S.pend=[...fs].filter(f=>f.type.startsWith('image/')).map(f=>({file:f,url:URL.createObjectURL(f)}));S.msg='';render()};
+async function act(a,i){if(a=='lbx'){$('#lb').innerHTML='';return}if(a.startsWith('m_'))return mact(a,i);if(a.startsWith('o_'))return oact(a);
+if(a=='tab'){S.tab=i;S.q='';S.msg='';render()}
+else if(a=='cat'){S.cat=i;S.q='';render()}
+else if(a=='open'){S.sel=i;render()}else if(a=='close'){S.sel=null;render()}
+else if(a=='pv'){S.pv=i;if(S.tab=='deck')render()}
+else if(a=='no'){S.ask=null;render()}else if(a=='yes'){const f=S.ask.ok;S.ask=null;await f();render()}
+else if(a=='newcat'){const n=$('#cn').value.trim();if(!n){S.msg='Digite o nome do catálogo.';return render()}const f=$('#ci').files[0],o={id:uid(),name:n,blob:f||null};S.cats.push(o);await put('cats',o);S.f.cat=o.id;S.msg='Catálogo criado.';render()}
+else if(a=='addfield2'){const n=$('#nf2').value.trim();if(n&&!S.fields.includes(n)){S.fields.push(n);await put('meta',{id:'fields',list:S.fields})}render()}
+else if(a=='editcat'){S.ec=i;render()}else if(a=='cancelcat'){S.ec=null;render()}else if(a=='rmicon'){const c=cat(S.ec);c.blob=null;delete U[c.id];await put('cats',c);render()}else if(a=='savecat'){const c=cat(S.ec),f=$('#ei').files[0];c.name=$('#en').value.trim()||c.name;if(f){c.blob=f;delete U[c.id]}await put('cats',c);S.ec=null;render()}
+else if(a=='delcat'){const c=cat(i),n=S.cards.filter(x=>x.cat==i).length;confirmA(n?`${n} carta(s) de "${c.name}" serão movidas para Raiz. Excluir o catálogo?`:`Excluir o catálogo "${c.name}"?`,async()=>{for(const x of S.cards.filter(x=>x.cat==i)){x.cat=null;await put('cards',x)}S.cats=S.cats.filter(x=>x.id!=i);await del('cats',i);if(S.cat==i)S.cat='root';if(S.f.cat==i)S.f.cat=''})}
+else if(a=='addfield'){const n=$('#nf').value.trim();if(n&&!S.fields.includes(n)){S.fields.push(n);await put('meta',{id:'fields',list:S.fields})}render()}
+else if(a=='add'&&S.tab=='lib'){let k=0;for(const p of S.pend){const n=S.pend.length,o={id:uid(),blob:p.file,name:S.f.name?(n>1?`${S.f.name} ${++k}`:S.f.name):p.file.name.replace(/\.[^.]+$/,''),type:S.f.type||'',hp:S.f.hp||'',atk:S.f.atk||'',def:S.f.def||'',desc:S.f.desc||'',cf:{...S.f.cf},cat:S.f.cat||null};S.cards.push(o);await put('cards',o)}S.msg=`${S.pend.length} carta(s) adicionada(s) em ${cn(S.f.cat)}.`;S.pend=[];S.f={cf:{},cat:S.f.cat};render()}
+else if(a=='add')addC(i);else if(a=='rem')remC(i);
+else if(a=='cover'){S.deck.cover=i;render()}
+else if(a=='delcard')confirmA('Excluir esta carta? Ela também sai dos decks.',async()=>{await del('cards',i);S.cards=S.cards.filter(x=>x.id!=i);for(const d of S.decks)if(d.cards[i]){delete d.cards[i];if(d.cover==i)d.cover=Object.keys(d.cards)[0]||null;await saveDeck(d)}delete S.deck.cards[i];if(S.deck.cover==i)S.deck.cover=null;S.sel=null;S.pv=null});
+else if(a=='savedeck'){const d=S.deck;d.name=d.name.trim()||'Deck sem nome';if(!d.id)d.id=uid();const o={id:d.id,name:d.name,cover:d.cover,cards:{...d.cards}},k=S.decks.findIndex(x=>x.id==o.id);k<0?S.decks.push(o):S.decks[k]=o;await saveDeck(o);S.msg='Deck salvo.';render()}
+else if(a=='newdeck'){S.deck={id:null,name:'',cover:null,cards:{}};S.msg='';render()}
+else if(a=='deldeck')confirmA('Excluir este deck? As cartas continuam na biblioteca.',async()=>{await del('decks',S.deck.id);S.decks=S.decks.filter(x=>x.id!=S.deck.id);S.deck={id:null,name:'',cover:null,cards:{}}})}
+let LC={id:null,t:0},ST;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const x=t.dataset.d&&t.dataset.j;if(x){const n=Date.now();if(LC.id==x&&n-LC.t<450){LC={id:null,t:0};return t.dataset.d=='add'?addC(x):remC(x)}LC={id:x,t:n}}act(t.dataset.a,t.dataset.i)});
+
+document.addEventListener('input',async e=>{const t=e.target,d=t.dataset;
+if(t.id=='fi')addFiles(t.files);
+else if(t.id=='ri'&&t.files[0]){const c=card(S.sel);c.blob=t.files[0];delete U[c.id];await put('cards',c);render()}
+else if(t.id=='q'){S.q=t.value;$('#g').innerHTML=grid(S.tab=='deck')}
+else if(d.f){d.f.startsWith('cf:')?S.f.cf[d.f.slice(3)]=t.value:S.f[d.f]=t.value}
+else if(d.dc){S.dc=t.value;render()}
+else if(d.dn)S.deck.name=t.value;
+else if(d.ld){const x=S.decks.find(k=>k.id==t.value);S.deck=x?{id:x.id,name:x.name,cover:x.cover,cards:{...x.cards}}:{id:null,name:'',cover:null,cards:{}};render()}
+else if(d.ce||d.cf){const c=card(S.sel);if(!c)return;if(d.ce)c[d.ce]=t.value;else{c.cf=c.cf||{};c.cf[d.cf]=t.value}clearTimeout(ST);ST=setTimeout(()=>put('cards',c),300)}
+else if(d.lp){M.l[d.lp]=t.value;if(O.on)olife(+d.lp)}else if(d.on){O.in[d.on]=t.value;if(d.on=='name')try{localStorage.setItem('dsc_name',t.value)}catch(e){}}
+else if(d.lp0)0;else if(d.dq)M.dq=t.value;else if(d.dt){M.dt=t.value;draw()}else if(d.xs)M.xs=t.value;
+else if(d.md)M.did=t.value;
+else if(d.mv){const c=card(d.mv);c.cat=t.value||null;await put('cards',c);render()}});
+/* ===== MESA LOCAL ===== */
+S.maps=[];const M={log:[],logv:false,pf:false,zn:[],zs:null,nz:null,dice:false,dq:1,dt:6,xs:'',res:'',l:['',''],on:false,did:null,map:null,deck:[],hand:[],t:[],z:{s:1,x:0,y:0},sel:null,place:null,menu:false,search:false,pvw:null,W:1600,H:1000,cw:114,k:0,msg:'',hl:null,ht:0};
+const lg=s=>{if(O.on)return;M.log.unshift(new Date().toLocaleTimeString('pt-BR')+' · '+s);M.log.length=Math.min(M.log.length,60)};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function ms(){if(M.on)return `<div class="mv" id="mv"><div id="world"></div><div class="zb"><button data-a="m_log">Registro</button><button data-a="m_zone">+ Zona</button><button data-a="m_dice">Dados</button><button data-a="m_zi">+</button><button data-a="m_zo">−</button><button class="d" data-a="m_exit">Sair da mesa</button></div><div class="hud">${[0,1].map(p=>`<div>J${p+1}<button data-a="m_lm" data-i="${p}:-1">−</button><input type="number" id="l${p}" data-lp="${p}" placeholder="vida" value="${esc(M.l[p])}"><button data-a="m_lm" data-i="${p}:1">+</button></div>`).join('')}</div><div id="tool"></div><div id="hand"></div></div>`;
+return `<div class="pn"><b>Deck da partida</b><select data-md="1"><option value="">Escolha um deck…</option>${S.decks.map(d=>`<option value="${d.id}" ${M.did==d.id?'selected':''}>${esc(d.name)} (${Object.values(d.cards).reduce((a,b)=>a+b,0)})</option>`).join('')}</select>${S.decks.length?'':'<p class="mu">Salve um deck na aba Deck primeiro.</p>'}</div>
+<div class="pn"><b>Campos salvos</b>${S.maps.map(m=>`<div class="ct ${M.map==m.id?'on':''}" data-a="m_map" data-i="${m.id}"><img src="${url(m)}"><span>${esc(m.name)}</span><button data-a="m_delmap" data-i="${m.id}" title="Excluir">✕</button></div>`).join('')||'<p class="mu">Nenhum campo salvo. Sem campo, a mesa começa em branco.</p>'}
+<div class="row"><input id="mn" placeholder="Nome do campo"><input id="mi" type="file" accept="image/*"><button data-a="m_addmap">Salvar campo</button></div></div>
+<p class="ok">${esc(M.msg)}</p><button class="p big" data-a="m_start">Começar mesa local</button>`}
+async function mstart(){const d=S.decks.find(x=>x.id==M.did);if(!d){M.msg='Escolha um deck.';return render()}const a=[];for(const id in d.cards)if(card(id))for(let i=0;i<d.cards[id];i++)a.push(id);if(!a.length){M.msg='Este deck está vazio.';return render()}
+M.deck=shuf(a);M.hand=[];M.t=[];M.zn=[];M.zs=null;M.nz=null;M.dice=false;M.log=[];M.logv=false;M.pf=false;M.sel=M.place=M.pvw=null;M.menu=M.search=false;M.msg='';const m=S.maps.find(x=>x.id==M.map);M.W=1600;M.H=1000;
+if(m){const im=new Image();im.src=url(m);try{await im.decode();M.W=im.naturalWidth;M.H=im.naturalHeight}catch(e){}}
+M.cw=Math.round(Math.max(90,M.W/14));M.pile={x:M.W*.05,y:M.H*.45};M.on=true;render();const r=$('#mv').getBoundingClientRect(),s=Math.min(r.width/M.W,(r.height-112)/M.H);M.z={s,x:(r.width-M.W*s)/2,y:0};draw()}
+function tf(){const w=$('#world');if(w)w.style.transform=`translate(${M.z.x}px,${M.z.y}px) scale(${M.z.s})`}
+function zoomAt(ns,cx,cy,ox,oy,os){ns=Math.min(4,Math.max(.05,ns));const wx=(cx-ox)/os,wy=(cy-oy)/os;M.z={s:ns,x:cx-wx*ns,y:cy-wy*ns};tf()}
+function draw(){const w=$('#world');if(!w)return;w.style.cssText=`width:${M.W}px;height:${M.H}px;--cw:${M.cw}px`;tf();const m=S.maps.find(x=>x.id==M.map);
+w.innerHTML=(m?`<img class="bg" src="${url(m)}">`:'')+M.zn.map(z=>`<div class="zn ${M.zs==z.k?'sl':''}" data-z="${z.k}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"><span>${esc(z.name)}</span>${M.zs==z.k?'<div class="zh"></div>':''}</div>`).join('')+`<div class="pile" data-p="1" style="left:${M.pile.x}px;top:${M.pile.y}px">${M.deck.length}</div>`+M.t.map(t=>`<div class="tc ${M.sel==t.k?'sl':''}" data-k="${t.k}" style="left:${t.x}px;top:${t.y}px;transform:rotate(${t.r}deg)">${t.f?'<div class="bk"></div>':`<img src="${url(card(t.id))}">`}${t.m?`<i>${t.m}</i>`:''}</div>`).join('');
+$('#hand').innerHTML=M.hand.map((id,i)=>`<img src="${url(card(id))}" class="${M.place==i?'sl':''}" data-h="${i}">`).join('')||'<span class="mu">Mão vazia · toque no deck para comprar</span>';
+const pv=card(M.pvw),bs=l=>l.map(([a,n])=>`<button data-a="m_${a}">${n}</button>`).join('');let h='';
+if(pv)h+=`<div class="pvw"><img data-zoom="${pv.id}" src="${url(pv)}"><div class="row">${M.hand.includes(M.pvw)?'<button class="p" data-a="m_place">Colocar no campo</button><button data-a="m_placef">Colocar virada</button>':''}<button data-a="m_pvx">✕</button></div></div>`;
+if(M.search)h+=`<div class="ov"><div class="md"><b>Deck (${M.deck.length}) · toque numa carta para enviá-la à mão</b><div class="g">${M.deck.map((id,i)=>`<div class="b"><img src="${url(card(id))}" data-s="${i}"><small>${esc(card(id).name)}</small></div>`).join('')}</div><div class="row"><button data-a="m_sclose">Fechar</button></div></div></div>`;
+if(M.log.length)h+=`<div class="ban">${esc(M.log[0])}</div>`;
+if(M.logv)h+=`<div class="ov"><div class="md"><b>Registro de ações</b>${M.log.map(x=>`<div class="mu">${esc(x)}</div>`).join('')||'<p class="mu">Nenhuma ação ainda.</p>'}<div class="row"><button data-a="m_lgx">Fechar</button></div></div></div>`;
+if(M.nz)h+=`<div class="ov"><div class="md"><b>${M.nz=='new'?'Nova zona':'Renomear zona'}</b><div class="row"><input id="zn" placeholder="Nome (ex.: Cemitério)" value="${esc(M.nz=='edit'?M.zn.find(z=>z.k==M.zs)?.name:'')}"></div><div class="row"><button class="p" data-a="m_zok">Confirmar</button><button data-a="m_zcancel">Cancelar</button></div></div></div>`;
+if(M.dice)h+=`<div class="ov"><div class="md"><b>Dados e sorteios</b><div class="row"><input type="number" min="1" max="50" data-dq="1" value="${esc(M.dq)}"><select data-dt="1">${[4,6,8,10,12,20,100].map(n=>`<option value="${n}" ${M.dt==n?'selected':''}>D${n}</option>`).join('')}<option value="x" ${M.dt=='x'?'selected':''}>Outro</option></select>${M.dt=='x'?`<input type="number" min="2" data-xs="1" placeholder="Lados" value="${esc(M.xs)}">`:''}</div><div class="row"><button class="p" data-a="m_roll">Jogar dado</button><button data-a="m_coin">Cara ou coroa</button><button data-a="m_par">Par ou ímpar</button></div><p class="ok"><b>${esc(M.res)}</b></p><div class="row"><button data-a="m_dx">Fechar</button></div></div></div>`;
+if(M.place!=null)h+=`<div class="tl">Toque no campo para colocar a carta ${bs([['pcancel','Cancelar']])}</div>`;
+else if(M.menu)h+=`<div class="tl">${bs([['draw','Comprar'],['search','Procurar'],['bot','Comprar do fundo'],['shuf','Embaralhar'],['mclose','✕']])}</div>`;
+else if(M.zs!=null)h+=`<div class="tl"><span class="mu">Arraste o canto azul para redimensionar</span>${bs([['zbt',`Botão da zona: ${M.zn.find(z=>z.k==M.zs)?.bt?'ligado':'desligado'}`],['zren','Renomear'],['zdel','Excluir zona']])}</div>`;
+else if(M.sel!=null)h+=`<div class="tl">${bs([['flip','Virar'],['r90','↻ 90°'],['r180','180°'],['mp','+ marcador'],['mm','− marcador'],['hand','Mão'],['top','Topo do deck'],['bottom','Fundo do deck']])}${M.zn.filter(z=>z.bt).map(z=>`<button class="p" data-a="m_goz" data-i="${z.k}">→ ${esc(z.name)}</button>`).join('')}</div>`;
+if(M.msg&&!h.includes('class="tl"'))h+=`<div class="tl mu">${esc(M.msg)}</div>`;$('#tool').innerHTML=h}
+async function mact(a,i){const t=M.t.find(x=>x.k==M.sel),r=()=>$('#mv')?.getBoundingClientRect();M.msg='';const wd=a=='m_roll'||a=='m_coin'||a=='m_par';if(O.on&&await onact(a,i,t))return;
+if(a=='m_lm'){const[p,dl]=i.split(':');M.l[p]=String((+M.l[p]||0)+ +dl);$('#l'+p).value=M.l[p];return}
+if(a=='m_map'){M.map=M.map==i?null:i;return render()}
+if(a=='m_start')return mstart();
+if(a=='m_addmap'){const f=$('#mi').files[0];if(!f){M.msg='Escolha a imagem do campo.';return render()}const o={id:'map:'+uid(),name:$('#mn').value.trim()||'Campo',blob:f};S.maps.push(o);await put('meta',o);M.map=o.id;M.msg='Campo salvo.';return render()}
+if(a=='m_delmap')return confirmA('Excluir este campo salvo?',async()=>{await del('meta',i);S.maps=S.maps.filter(x=>x.id!=i);if(M.map==i)M.map=null});
+if(a=='m_exit'){M.on=false;return render()}
+if(a=='m_zi'||a=='m_zo'){const b=r();return zoomAt(M.z.s*(a=='m_zi'?1.25:.8),b.width/2,b.height/2,M.z.x,M.z.y,M.z.s)}
+if(a=='m_draw'){if(M.deck.length){M.hand.push(M.deck.shift());lg('Comprou 1 carta do topo do deck (restam '+M.deck.length+')')}else M.msg='Deck vazio.'}
+else if(a=='m_bot'){if(M.deck.length){M.hand.push(M.deck.pop());lg('Comprou 1 carta do fundo do deck (restam '+M.deck.length+')')}else M.msg='Deck vazio.'}
+else if(a=='m_shuf'){shuf(M.deck);lg('Embaralhou o deck');M.msg='Deck embaralhado.'}
+else if(a=='m_search'){M.search=true;lg('Abriu o deck para procurar uma carta')}else if(a=='m_sclose'){M.search=false;lg('Fechou a busca no deck')}else if(a=='m_mclose')M.menu=false;
+else if(a=='m_pvx')M.pvw=null;else if(a=='m_pcancel'){M.place=null;M.pf=false}
+else if(a=='m_place'||a=='m_placef'){const k=M.hand.indexOf(M.pvw);if(k>=0){M.place=k;M.pf=a=='m_placef';M.pvw=null;M.sel=null}}
+else if(a=='m_log')M.logv=true;else if(a=='m_lgx')M.logv=false;else if(a=='m_zone')M.nz='new';else if(a=='m_zcancel')M.nz=null;else if(a=='m_zren')M.nz='edit';else if(a=='m_zdel'){M.zn=M.zn.filter(z=>z.k!=M.zs);M.zs=null}
+else if(a=='m_zok'){const nm=$('#zn').value.trim()||'Zona';if(M.nz=='edit'){const z=M.zn.find(z=>z.k==M.zs);if(z)z.name=nm}else{const b=r(),w=M.cw*1.6,h=M.cw*88/63*1.25;M.zn.push({k:++M.k,name:nm,w,h,x:(b.width/2-M.z.x)/M.z.s-w/2,y:(b.height/2-M.z.y)/M.z.s-h/2});M.zs=M.k;M.sel=null}M.nz=null}
+else if(a=='m_zbt'){const z=M.zn.find(z=>z.k==M.zs);if(z)z.bt=!z.bt}else if(a=='m_goz'){const z=M.zn.find(z=>z.k==i),cw=M.cw;if(z&&t){t.x=z.x+z.w/2-cw/2;t.y=z.y+z.h/2-cw*88/126}}
+else if(a=='m_dice')M.dice=true;else if(a=='m_dx')M.dice=false;
+else if(a=='m_roll'){const n=Math.max(1,Math.min(50,+M.dq||1)),s=M.dt=='x'?Math.max(2,+M.xs||2):+M.dt,v=Array.from({length:n},()=>Math.floor(Math.random()*s)+1);M.res=`${n}d${s}: ${v.join(' + ')}${n>1?' = '+v.reduce((a,b)=>a+b,0):''}`}
+else if(a=='m_coin')M.res='Moeda: '+(Math.random()<.5?'Cara':'Coroa');else if(a=='m_par')M.res='Par ou ímpar: '+(Math.random()<.5?'Par':'Ímpar');
+else if(t){if(a=='m_flip')t.f=t.f?0:1;else if(a=='m_r90')t.r=(t.r+90)%360;else if(a=='m_r180')t.r=(t.r+180)%360;else if(a=='m_mp')t.m++;else if(a=='m_mm')t.m--;
+else if(['m_hand','m_top','m_bottom'].includes(a)){M.t=M.t.filter(x=>x!=t);M.sel=null;M.pvw=null;a=='m_hand'?M.hand.push(t.id):a=='m_top'?M.deck.unshift(t.id):M.deck.push(t.id);lg(a=='m_hand'?'Devolveu 1 carta do campo à mão':a=='m_top'?'Colocou 1 carta no topo do deck':'Colocou 1 carta no fundo do deck')}}
+if(wd)lg(M.res);draw()}
+const P=new Map();let G=null;const pts=()=>[...P.values()];
+document.addEventListener('pointerdown',e=>{if(!M.on||!e.target.closest('#mv')||e.target.closest('#hand,#tool,.zb,.hud'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(P.size==1){const it=e.target.closest('.tc,.pile,.zn');G={it,sx:e.clientX,sy:e.clientY,mv:0,ox:M.z.x,oy:M.z.y};if(it){G.o=it.dataset.p?M.pile:it.dataset.z?M.zn.find(z=>z.k==it.dataset.z):M.t.find(t=>t.k==it.dataset.k);G.ix=G.o.x;G.iy=G.o.y;if(it.dataset.z&&e.target.closest('.zh')){G.rs=1;G.iw=G.o.w;G.ih=G.o.h}}}
+else{const[a,b]=pts();G={pinch:1,d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:M.z.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,ox:M.z.x,oy:M.z.y}}});
+document.addEventListener('pointermove',e=>{if(!G||!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(G.pinch){if(P.size<2)return;const[a,b]=pts(),r=$('#mv').getBoundingClientRect();zoomAt(G.s*Math.hypot(a.x-b.x,a.y-b.y)/G.d,G.mx-r.left,G.my-r.top,G.ox,G.oy,G.s)}
+else{const dx=e.clientX-G.sx,dy=e.clientY-G.sy;if(Math.hypot(dx,dy)>6)G.mv=1;if(!G.mv)return;
+if(G.it&&G.rs){G.o.w=Math.max(M.cw*.5,G.iw+dx/M.z.s);G.o.h=Math.max(M.cw*.5,G.ih+dy/M.z.s);G.it.style.width=G.o.w+'px';G.it.style.height=G.o.h+'px'}else if(G.it){G.o.x=G.ix+dx/M.z.s;G.o.y=G.iy+dy/M.z.s;G.it.style.left=G.o.x+'px';G.it.style.top=G.o.y+'px'}else{M.z.x=G.ox+dx;M.z.y=G.oy+dy;tf()}}});
+const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!G)return;if(G.pinch){if(P.size==0)G=null;return}
+if(P.size==0){const g=G;G=null;if(g.mv){if(g.it){if(g.it.dataset.k){snapZ(g.o);if(O.on)omove(g.o)}draw()}return}mtap(e,g)}};
+document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+function snapZ(t){const cw=M.cw,ch=cw*88/63,cx=t.x+cw/2,cy=t.y+ch/2,z=[...M.zn].reverse().find(z=>cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h);if(z){t.x=z.x+z.w/2-cw/2;t.y=z.y+z.h/2-ch/2}}
+function mtap(e,g){const r=$('#mv').getBoundingClientRect();
+if(M.place!=null&&O.on)return oplace(e,r);
+if(M.place!=null){const id=M.hand.splice(M.place,1)[0];M.t.push({k:++M.k,id,x:(e.clientX-r.left-M.z.x)/M.z.s-M.cw/2,y:(e.clientY-r.top-M.z.y)/M.z.s-M.cw*88/126,r:0,f:M.pf?1:0,m:0});M.pf=false;snapZ(M.t[M.t.length-1]);M.sel=M.k;M.zs=null;M.pvw=id;M.place=null;return draw()}
+if(g.it){if(g.it.dataset.p){M.menu=!M.menu;M.sel=null;M.zs=null}else if(g.it.dataset.z){M.zs=+g.it.dataset.z;M.sel=null;M.menu=false}else{M.sel=g.it.dataset.k;M.zs=null;M.menu=false;M.pvw=M.t.find(t=>t.k==M.sel).id}}else{M.sel=null;M.zs=null;M.menu=false}draw()}
+document.addEventListener('wheel',e=>{if(!M.on||!e.target.closest('#mv'))return;e.preventDefault();const r=$('#mv').getBoundingClientRect();zoomAt(M.z.s*(e.deltaY<0?1.1:.9),e.clientX-r.left,e.clientY-r.top,M.z.x,M.z.y,M.z.s)},{passive:false});
+document.addEventListener('click',e=>{const h=e.target.closest('[data-h]'),s=e.target.closest('[data-s]');
+if(h){const i=+h.dataset.h,n=Date.now();if(M.hl===i&&n-M.ht<450){M.place=i;M.pf=false;M.hl=null;M.pvw=null;M.sel=null}else{M.hl=i;M.ht=n;M.pvw=M.hand[i]}draw()}
+else if(s&&O.on)opick(M.deck[+s.dataset.s]);
+else if(s){M.hand.push(M.deck.splice(+s.dataset.s,1)[0]);M.search=false;lg('Pegou 1 carta do deck pela busca');M.msg='Carta enviada à mão. Embaralhe o deck se precisar.';draw()}});
+function openLB(id){const c=card(id);if(!c)return;$('#lb').innerHTML=`<div class="ov" data-a="lbx" style="z-index:40;background:#000d"><button class="d" data-a="lbx" style="position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));font-size:20px;padding:6px 16px;background:var(--pn)">✕</button><div style="text-align:center"><img data-a="lbn" src="${url(c)}" style="max-width:94vw;max-height:84vh;border-radius:10px;display:block;margin:auto"><div style="color:#fff;margin-top:8px">${esc(c.name)}</div></div></div>`}
+let ZL={id:null,t:0};
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;const n=Date.now(),id=z.dataset.zoom;if(ZL.id==id&&n-ZL.t<450){ZL={id:null,t:0};openLB(id)}else ZL={id,t:n}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#lb').innerHTML=''});
+/* ===== ONLINE (Supabase) ===== */
+const SB_URL='https://frieigjjlzarcwkugwhs.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZyaWVpZ2pqbHphcmN3a3Vnd2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjgyNTEsImV4cCI6MjExMTg0NDI1MX0.PQawIHMDkmFLyIuLtfdTQ6cq6tBN1SpGqyklYJbXwKw';let sb;
+const O={on:false,sb:false,uid:null,room:null,id:null,players:[],msg:'',ch:null,in:{name:(()=>{try{return localStorage.getItem('dsc_name')||''}catch(e){return ''}})(),rname:'',rmax:'2',code:''}};
+const R=async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
+const oreg=c=>{if(c)OC[c.cid]={id:c.cid,name:c.name,type:c.type,hp:c.hp,atk:c.atk,def:c.def,desc:c.desc,img:c.img,cf:{}}};
+const oitem=r=>{oreg(r.card);return{k:r.id,id:r.card?.cid,x:r.x,y:r.y,r:r.rot,f:r.down?1:0,m:r.mark}};
+function onv(){if(!O.sb)return `<div class="pn"><b>Online</b><p class="mu">${esc(O.msg||'Conectando…')}</p></div>`;const L=O.room;
+return `<div class="pn"><b>Seu nome</b><input data-on="name" placeholder="Seu nome" value="${esc(O.in.name)}"></div>`+(L?`<div class="pn"><b>Sala ${esc(L.name)}</b><div class="row" style="align-items:center"><span class="mu">Código:</span><span class="ok" style="font-size:26px;font-weight:700;letter-spacing:3px">${esc(L.code)}</span></div><p class="mu">Jogadores (${O.players.length}/${L.max||'?'}): ${O.players.map(p=>esc(p.name)).join(', ')}</p><select data-md="1"><option value="">Escolha o deck…</option>${S.decks.map(d=>`<option value="${d.id}" ${M.did==d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="row"><button class="p" data-a="o_load">Carregar deck e abrir mesa</button><button data-a="o_open">Abrir mesa</button><button class="d" data-a="o_leave">Sair da sala</button></div></div>`:`<div class="pn"><b>Criar sala</b><div class="row"><input data-on="rname" placeholder="Nome da sala" value="${esc(O.in.rname)}"><select data-on="rmax">${[2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${O.in.rmax==n?'selected':''}>${n} jogadores</option>`).join('')}</select><button class="p" data-a="o_create">Criar</button></div></div><div class="pn"><b>Entrar com código</b><div class="row"><input data-on="code" placeholder="Código da sala" value="${esc(O.in.code)}"><button class="p" data-a="o_join">Entrar</button></div></div>`)+`<p class="ok">${esc(O.msg)}</p>`}
+async function oplayers(){const{data}=await sb.from('room_players').select('user_id,name,life,joined_at').eq('room_id',O.id).order('joined_at');O.players=data||[];O.players.slice(0,2).forEach((p,i)=>{M.l[i]=p.life??'';const el=$('#l'+i);if(el&&document.activeElement!==el)el.value=M.l[i]});if(!O.on&&S.tab=='onl')render()}
+async function osync(){const h=await sb.from('hands').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),d=await sb.from('decks_live').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),hc=h.data?.cards||[];hc.forEach(oreg);M.hand=hc.map(c=>c.cid);M.deck=new Array((d.data?.cards||[]).length).fill(null)}
+function osub(){O.ch=sb.channel('room-'+O.id)
+.on('postgres_changes',{event:'*',schema:'public',table:'table_items',filter:'room_id=eq.'+O.id},p=>{if(p.eventType=='DELETE')M.t=M.t.filter(x=>x.k!=p.old.id);else{const n=oitem(p.new),k=M.t.findIndex(x=>x.k==n.k);if(k<0)M.t.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.t[k]=n}if(M.sel&&!M.t.find(x=>x.k==M.sel))M.sel=null;if(!G)draw()})
+.on('postgres_changes',{event:'INSERT',schema:'public',table:'events',filter:'room_id=eq.'+O.id},p=>{M.log.unshift(new Date(p.new.created_at).toLocaleTimeString('pt-BR')+' · '+p.new.text);M.log.length=Math.min(M.log.length,60);draw()})
+.on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+O.id},()=>oplayers())
+.subscribe()}
+async function oopen(){S.tab='mesa';O.on=true;Object.assign(M,{on:true,W:1600,H:1000,map:null,cw:114,pile:{x:80,y:450},t:[],zn:[],log:[],sel:null,place:null,pvw:null,menu:false,search:false,dice:false,zs:null,res:'',msg:''});
+render();const r=$('#mv').getBoundingClientRect(),s=Math.min(r.width/M.W,(r.height-112)/M.H);M.z={s,x:(r.width-M.W*s)/2,y:0};
+await osync();const it=await sb.from('table_items').select('*').eq('room_id',O.id);M.t=(it.data||[]).map(oitem);
+const ev=await sb.from('events').select('text,created_at').eq('room_id',O.id).order('id',{ascending:false}).limit(30);M.log=(ev.data||[]).map(e=>new Date(e.created_at).toLocaleTimeString('pt-BR')+' · '+e.text);
+await oplayers();if(O.ch)sb.removeChannel(O.ch);osub();draw()}
+async function shrink(b){const im=await createImageBitmap(b),s=Math.min(1,700/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+async function oload(){const dk=S.decks.find(x=>x.id==M.did);if(!dk)throw new Error('Escolha um deck.');const ids=Object.keys(dk.cards).filter(card);if(!ids.length)throw new Error('Deck vazio.');const urls={};let n=0;
+for(const id of ids){O.msg=`Enviando imagens ${++n}/${ids.length}…`;render();const c=card(id),b=await shrink(c.blob),path=`${O.uid}/${O.room.code}/${id}.jpg`,u=await sb.storage.from('cards').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;urls[id]=sb.storage.from('cards').getPublicUrl(path).data.publicUrl}
+const arr=[];for(const id of ids){const c=card(id);for(let i=0;i<dk.cards[id];i++)arr.push({cid:crypto.randomUUID(),name:c.name,type:c.type,hp:c.hp,atk:c.atk,def:c.def,desc:c.desc,img:urls[id]})}
+await R('load_deck',{p_room:O.id,p_cards:arr});O.msg='';await oopen()}
+async function oenter(d){O.room=d;O.id=d.id;await oplayers()}
+async function oact(a){O.msg='';try{
+if(a=='o_create'){const d=await R('create_room',{p_name:O.in.rname||'',p_player:O.in.name||'',p_max:+O.in.rmax||2});d.name=O.in.rname||'Sala';d.max=+O.in.rmax||2;await oenter(d)}
+else if(a=='o_join'){const d=await R('join_room',{p_code:O.in.code||'',p_player:O.in.name||''});await oenter(d)}
+else if(a=='o_leave'){if(O.ch)sb.removeChannel(O.ch);O.ch=null;O.room=null;O.id=null;O.players=[]}
+else if(a=='o_load')await oload();else if(a=='o_open')await oopen();
+}catch(e){O.msg=e.message||'Erro'}render()}
+async function up1(t,pt){const{error}=await sb.from('table_items').update(pt).eq('id',t.k);if(error)throw error;if('rot'in pt)t.r=pt.rot;if('mark'in pt)t.m=pt.mark}
+function omove(o){sb.from('table_items').update({x:o.x,y:o.y}).eq('id',o.k).then(()=>{})}
+function olife(q){const pl=O.players[q];if(pl)sb.from('room_players').update({life:M.l[q]}).eq('room_id',O.id).eq('user_id',pl.user_id).then(()=>{})}
+async function opick(cid){try{await R('pick_card',{p_room:O.id,p_cid:cid});await osync()}catch(e){M.msg=e.message}M.search=false;draw()}
+async function oplace(e,r){const id=M.hand[M.place],dn=M.pf;M.place=null;M.pf=false;try{await R('play_card',{p_room:O.id,p_cid:id,p_down:dn,p_x:(e.clientX-r.left-M.z.x)/M.z.s-M.cw/2,p_y:(e.clientY-r.top-M.z.y)/M.z.s-M.cw*88/126});await osync()}catch(x){M.msg=x.message}draw()}
+async function onact(a,i,t){try{
+if(a=='m_exit'){O.on=false;M.on=false;S.tab='onl';render();return true}
+const p={p_room:O.id};
+if(a=='m_draw'||a=='m_bot'){await R('draw_card',{...p,p_bottom:a=='m_bot'});await osync()}
+else if(a=='m_shuf')await R('shuffle_deck',p);
+else if(a=='m_search'){const d=await R('search_deck',p);d.forEach(oreg);M.deck=d.map(c=>c.cid);M.search=true}
+else if(a=='m_roll')M.res=await R('roll',{...p,p_kind:'dice',p_count:+M.dq||1,p_sides:M.dt=='x'?+M.xs||2:+M.dt});
+else if(a=='m_coin'||a=='m_par')M.res=await R('roll',{...p,p_kind:a=='m_coin'?'coin':'parimpar'});
+else if(a=='m_zone')M.msg='Zonas ainda não funcionam online.';
+else if(a=='m_lm'){const[q,dl]=i.split(':');M.l[q]=String((+M.l[q]||0)+ +dl);$('#l'+q).value=M.l[q];olife(+q)}
+else if(t&&a=='m_flip')await R('flip_item',{p_item:t.k});
+else if(t&&(a=='m_r90'||a=='m_r180'))await up1(t,{rot:(t.r+(a=='m_r90'?90:180))%360});
+else if(t&&(a=='m_mp'||a=='m_mm'))await up1(t,{mark:t.m+(a=='m_mp'?1:-1)});
+else if(t&&['m_hand','m_top','m_bottom'].includes(a)){await R('return_item',{p_item:t.k,p_to:a.slice(2)});M.t=M.t.filter(x=>x!=t);M.sel=null;M.pvw=null;await osync()}
+else return false;
+}catch(e){M.msg=e.message||'Erro'}
+draw();return true}
+(async()=>{try{if(!window.supabase)throw new Error('biblioteca do Supabase não carregou (sem internet?)');sb=window.supabase.createClient(SB_URL,SB_KEY);let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}O.uid=session.user.id;O.sb=true}catch(e){O.msg='Online indisponível: '+(e.message||e)}if(S.tab=='onl')render()})();
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();if(S.tab=='lib'&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+(async()=>{const d=await DBp;S.nodb=!d;S.cards=await all('cards');S.cats=await all('cats');S.decks=await all('decks');const mt=await all('meta');S.fields=(mt.find(m=>m.id=='fields')||{}).list||[];S.maps=mt.filter(m=>m.id.startsWith('map:'));render()})();
+</script></body></html>
