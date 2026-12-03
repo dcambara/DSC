@@ -56,8 +56,9 @@ button.p,nav button.on{box-shadow:0 0 14px -3px var(--ac)}
 .ct.on{box-shadow:0 0 12px -3px var(--ac)}.md{box-shadow:0 0 40px -10px var(--ac)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 2px rgba(56,208,255,.25)}
 input[type=range]{padding:0;accent-color:var(--ac)}
+.dlogo{vertical-align:-4px;margin-right:2px;filter:drop-shadow(0 0 4px #38d0ff)}
 </style></head><body>
-<header><h1>DSC</h1><nav><button data-a="tab" data-i="lib">Biblioteca</button><button data-a="tab" data-i="deck">Deck</button><button data-a="tab" data-i="mesa">Mesa</button><button data-a="tab" data-i="onl">Online</button><button data-a="tab" data-i="cfg">Config</button></nav><span class="mu" style="margin-left:auto" id="st"></span></header>
+<header><h1 aria-label="DSC"><svg class="dlogo" viewBox="0 0 24 24" width="22" height="22"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38d0ff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs><path fill="url(#dg)" fill-rule="evenodd" d="M2 2H13L21 8V16L13 22H2ZM7 7V17H12L15 14.5V9.5L12 7Z"/><path d="M0 9H4M0 15H4" stroke="url(#dg)" stroke-width="1.6" fill="none"/></svg>SC</h1><nav><button data-a="tab" data-i="lib">Biblioteca</button><button data-a="tab" data-i="deck">Deck</button><button data-a="tab" data-i="mesa">Mesa</button><button data-a="tab" data-i="onl">Online</button><button data-a="tab" data-i="cfg">Config</button></nav><span class="mu" style="margin-left:auto" id="st"></span></header>
 <main id="app"></main><div id="lb"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -122,7 +123,7 @@ else if(a=='savedeck'){const d=S.deck;d.name=d.name.trim()||'Deck sem nome';if(!
 else if(a=='newdeck'){S.deck={id:null,name:'',cover:null,cards:{}};S.msg='';render()}
 else if(a=='deldeck')confirmA('Excluir este deck? As cartas continuam na biblioteca.',async()=>{await del('decks',S.deck.id);S.decks=S.decks.filter(x=>x.id!=S.deck.id);S.deck={id:null,name:'',cover:null,cards:{}}})}
 let LC={id:null,t:0},ST;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(AU.want&&!MU){AU.want=false;music(true)}if(!t)return;sfx(['m_draw','m_bot','m_flip','m_place','m_placef','m_hand','m_top','m_bottom','m_goz'].includes(t.dataset.a)?'card':['m_ans','m_cok'].includes(t.dataset.a)?'ok':'click');const x=t.dataset.d&&t.dataset.j;if(x){const n=Date.now();if(LC.id==x&&n-LC.t<450){LC={id:null,t:0};return t.dataset.d=='add'?addC(x):remC(x)}LC={id:x,t:n}}act(t.dataset.a,t.dataset.i)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(AU.want&&!MU){AU.want=false;music(true)}if(!t)return;sfx(t.dataset.a=='m_flip'?'flip':['m_draw','m_bot','m_place','m_placef','m_hand','m_top','m_bottom','m_goz'].includes(t.dataset.a)?'card':['m_ans','m_cok'].includes(t.dataset.a)?'ok':'click');const x=t.dataset.d&&t.dataset.j;if(x){const n=Date.now();if(LC.id==x&&n-LC.t<450){LC={id:null,t:0};return t.dataset.d=='add'?addC(x):remC(x)}LC={id:x,t:n}}act(t.dataset.a,t.dataset.i)});
 
 document.addEventListener('input',async e=>{const t=e.target,d=t.dataset;
 if(t.id=='fi')addFiles(t.files);
@@ -161,13 +162,14 @@ if(pv)h+=`<div class="pvw"><img data-zoom="${pv.id}" src="${url(pv)}"><div class
 if(M.search)h+=`<div class="ov"><div class="md"><b>Deck (${M.deck.length}) · toque numa carta para enviá-la à mão</b><div class="g">${M.deck.map((id,i)=>`<div class="b"><img src="${url(card(id))}" data-s="${i}"><small>${esc(card(id).name)}</small></div>`).join('')}</div><div class="row"><button data-a="m_sclose">Fechar</button></div></div></div>`;
 if(M.log.length)h+=`<div class="ban">${esc(M.log[0])}</div>`;
 if(M.logv)h+=`<div class="ov"><div class="md"><b>Registro de ações</b>${M.log.map(x=>`<div class="mu">${esc(x)}</div>`).join('')||'<p class="mu">Nenhuma ação ainda.</p>'}<div class="row"><button data-a="m_lgx">Fechar</button></div></div></div>`;
+if(M.am)h+=`<div class="ov"><div class="md"><b>Atacar quem?</b><div class="row"><button class="p" data-a="m_atkm">Monstro</button><button class="p" data-a="m_atko">Oponente</button></div><div class="row"><button data-a="m_acx">Cancelar</button></div></div></div>`;
 if(O.on)h+=ochalH()+ofieldH();
 if(M.nz)h+=`<div class="ov"><div class="md"><b>${M.nz=='new'?'Nova zona':'Renomear zona'}</b><div class="row"><input id="zn" placeholder="Nome (ex.: Cemitério)" value="${esc(M.nz=='edit'?M.zn.find(z=>z.k==M.zs)?.name:'')}"></div><div class="row"><button class="p" data-a="m_zok">Confirmar</button><button data-a="m_zcancel">Cancelar</button></div></div></div>`;
 if(M.dice)h+=`<div class="ov"><div class="md"><b>Dados e sorteios</b><div class="row"><input type="number" min="1" max="50" data-dq="1" value="${esc(M.dq)}"><select data-dt="1">${[4,6,8,10,12,20,100].map(n=>`<option value="${n}" ${M.dt==n?'selected':''}>D${n}</option>`).join('')}<option value="x" ${M.dt=='x'?'selected':''}>Outro</option></select>${M.dt=='x'?`<input type="number" min="2" data-xs="1" placeholder="Lados" value="${esc(M.xs)}">`:''}</div><div class="row"><button class="p" data-a="m_roll">Jogar dado</button><button data-a="m_coin">Cara ou coroa</button><button data-a="m_par">Par ou ímpar</button>${O.on?'<button data-a="m_rps">Pedra, papel e tesoura</button>':''}</div><p class="ok"><b>${esc(M.res)}</b></p><div class="row"><button data-a="m_dx">Fechar</button></div></div></div>`;
 if(M.place!=null)h+=`<div class="tl">Toque no campo para colocar a carta ${bs([['pcancel','Cancelar']])}</div>`;
 else if(M.menu)h+=`<div class="tl">${bs([['draw','Comprar'],['search','Procurar'],['bot','Comprar do fundo'],['shuf','Embaralhar'],['mclose','✕']])}</div>`;
 else if(M.zs!=null)h+=`<div class="tl"><span class="mu">Arraste o canto azul para redimensionar</span>${bs([['zbt',`Botão da zona: ${M.zn.find(z=>z.k==M.zs)?.bt?'ligado':'desligado'}`],['zren','Renomear'],['zdel','Excluir zona']])}</div>`;
-else if(M.sel!=null)h+=`<div class="tl">${bs([['flip','Virar'],['r90','↻ 90°'],['r180','180°'],['mp','+ marcador'],['mm','− marcador'],['hand','Mão'],['top','Topo do deck'],['bottom','Fundo do deck']])}${M.zn.filter(z=>z.bt).map(z=>`<button class="p" data-a="m_goz" data-i="${z.k}">→ ${esc(z.name)}</button>`).join('')}</div>`;
+else if(M.sel!=null)h+=`<div class="tl">${bs([['atk','Ataque'],['fx','Usar efeito'],['flip','Virar'],['r90','↻ 90°'],['r180','180°'],['mp','+ marcador'],['mm','− marcador'],['hand','Mão'],['top','Topo do deck'],['bottom','Fundo do deck']])}${M.zn.filter(z=>z.bt).map(z=>`<button class="p" data-a="m_goz" data-i="${z.k}">→ ${esc(z.name)}</button>`).join('')}</div>`;
 if(M.msg&&!h.includes('class="tl"'))h+=`<div class="tl mu">${esc(M.msg)}</div>`;$('#tool').innerHTML=h}
 async function mact(a,i){const t=M.t.find(x=>x.k==M.sel),r=()=>$('#mv')?.getBoundingClientRect();M.msg='';const wd=a=='m_roll'||a=='m_coin'||a=='m_par';if(O.on&&await onact(a,i,t))return;
 if(a=='m_lm'){const[p,dl]=i.split(':');M.l[p]=String((+M.l[p]||0)+ +dl);$('#l'+p).value=M.l[p];return}
@@ -189,6 +191,7 @@ else if(a=='m_zbt'){const z=M.zn.find(z=>z.k==M.zs);if(z)z.bt=!z.bt}else if(a=='
 else if(a=='m_dice')M.dice=true;else if(a=='m_dx')M.dice=false;
 else if(a=='m_roll'){const n=Math.max(1,Math.min(50,+M.dq||1)),s=M.dt=='x'?Math.max(2,+M.xs||2):+M.dt,v=Array.from({length:n},()=>Math.floor(Math.random()*s)+1);M.res=`${n}d${s}: ${v.join(' + ')}${n>1?' = '+v.reduce((a,b)=>a+b,0):''}`}
 else if(a=='m_coin')M.res='Moeda: '+(Math.random()<.5?'Cara':'Coroa');else if(a=='m_par')M.res='Par ou ímpar: '+(Math.random()<.5?'Par':'Ímpar');
+else if(a=='m_atk')M.am=true;else if(a=='m_acx')M.am=false;else if(t&&(a=='m_atkm'||a=='m_atko'||a=='m_fx')){M.am=false;const nm=(t.f?null:card(t.id)?.name)||'uma carta';lg(a=='m_fx'?nm+' usou o efeito':nm+' atacou '+(a=='m_atkm'?'um monstro':'o oponente'));sfx(a=='m_fx'?'effect':'attack')}
 else if(t){if(a=='m_flip')t.f=t.f?0:1;else if(a=='m_r90')t.r=(t.r+90)%360;else if(a=='m_r180')t.r=(t.r+180)%360;else if(a=='m_mp')t.m++;else if(a=='m_mm')t.m--;
 else if(['m_hand','m_top','m_bottom'].includes(a)){M.t=M.t.filter(x=>x!=t);M.sel=null;M.pvw=null;a=='m_hand'?M.hand.push(t.id):a=='m_top'?M.deck.unshift(t.id):M.deck.push(t.id);lg(a=='m_hand'?'Devolveu 1 carta do campo à mão':a=='m_top'?'Colocou 1 carta no topo do deck':'Colocou 1 carta no fundo do deck')}}
 if(wd)lg(M.res);draw()}
@@ -201,7 +204,7 @@ if(G.pinch){if(P.size<2)return;const[a,b]=pts(),r=$('#mv').getBoundingClientRect
 else{const dx=e.clientX-G.sx,dy=e.clientY-G.sy;if(Math.hypot(dx,dy)>6)G.mv=1;if(!G.mv)return;
 if(G.it&&G.rs){G.o.w=Math.max(M.cw*.5,G.iw+dx/M.z.s);G.o.h=Math.max(M.cw*.5,G.ih+dy/M.z.s);G.it.style.width=G.o.w+'px';G.it.style.height=G.o.h+'px'}else if(G.it){G.o.x=G.ix+dx/M.z.s;G.o.y=G.iy+dy/M.z.s;G.it.style.left=G.o.x+'px';G.it.style.top=G.o.y+'px'}else{M.z.x=G.ox+dx;M.z.y=G.oy+dy;tf()}}});
 const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!G)return;if(G.pinch){if(P.size==0)G=null;return}
-if(P.size==0){const g=G;G=null;if(g.mv){if(g.it){if(g.it.dataset.k){sfx('card');snapZ(g.o);if(O.on)omove(g.o)}else if(g.it.dataset.z&&O.on)ozu(g.o);draw()}return}mtap(e,g)}};
+if(P.size==0){const g=G;G=null;if(g.mv){if(g.it){if(g.it.dataset.k){sfx('place');snapZ(g.o);if(O.on)omove(g.o)}else if(g.it.dataset.z&&O.on)ozu(g.o);draw()}return}mtap(e,g)}};
 document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 function snapZ(t){const cw=M.cw,ch=cw*88/63,cx=t.x+cw/2,cy=t.y+ch/2,z=[...M.zn].reverse().find(z=>cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h);if(z){t.x=z.x+z.w/2-cw/2;t.y=z.y+z.h/2-ch/2}}
 function mtap(e,g){const r=$('#mv').getBoundingClientRect();
@@ -229,7 +232,7 @@ async function oplayers(){const{data}=await sb.from('room_players').select('user
 async function osync(){const h=await sb.from('hands').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),d=await sb.from('decks_live').select('cards').eq('room_id',O.id).eq('user_id',O.uid).maybeSingle(),hc=h.data?.cards||[];hc.forEach(oreg);M.hand=hc.map(c=>c.cid);M.deck=new Array((d.data?.cards||[]).length).fill(null)}
 function osub(){O.ch=sb.channel('room-'+O.id)
 .on('postgres_changes',{event:'*',schema:'public',table:'table_items',filter:'room_id=eq.'+O.id},p=>{if(p.eventType=='DELETE'){M.t=M.t.filter(x=>x.k!=p.old.id);M.zn=M.zn.filter(x=>x.k!=p.old.id)}else if(p.new.kind=='zone'){const n=oz(p.new),k=M.zn.findIndex(x=>x.k==n.k);if(k<0)M.zn.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.zn[k]=n}else{const n=oitem(p.new),k=M.t.findIndex(x=>x.k==n.k);if(k<0)M.t.push(n);else if(!(G&&G.o&&G.o.k==n.k))M.t[k]=n}if(M.sel&&!M.t.find(x=>x.k==M.sel))M.sel=null;if(M.zs&&!M.zn.find(x=>x.k==M.zs))M.zs=null;if(!G)draw()})
-.on('postgres_changes',{event:'INSERT',schema:'public',table:'events',filter:'room_id=eq.'+O.id},p=>{M.log.unshift(new Date(p.new.created_at).toLocaleTimeString('pt-BR')+' · '+p.new.text);M.log.length=Math.min(M.log.length,60);draw()})
+.on('postgres_changes',{event:'INSERT',schema:'public',table:'events',filter:'room_id=eq.'+O.id},p=>{M.log.unshift(new Date(p.new.created_at).toLocaleTimeString('pt-BR')+' · '+p.new.text);M.log.length=Math.min(M.log.length,60);if(p.new.kind)sfx(p.new.kind);draw()})
 .on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+O.id},()=>oplayers())
 .on('postgres_changes',{event:'*',schema:'public',table:'challenges',filter:'room_id=eq.'+O.id},p=>{if(p.eventType!='DELETE')ochal(p.new)})
 .on('postgres_changes',{event:'UPDATE',schema:'public',table:'rooms',filter:'id=eq.'+O.id},p=>ofield(p.new.field_url))
@@ -274,10 +277,12 @@ else if(a=='m_cok')await R('challenge_confirm',{p_id:O.cl.id});
 else if(a=='m_cx')O.cx=O.cl?.id;
 else if(a=='m_field')M.fm=true;else if(a=='m_fx')M.fm=false;else if(a=='m_fpick')await ofieldset(i);
 else if(a=='m_lm'){const[q,dl]=i.split(':');M.l[q]=String((+M.l[q]||0)+ +dl);$('#l'+q).value=M.l[q];olife(+q)}
-else if(t&&a=='m_flip')await R('flip_item',{p_item:t.k});
+else if(t&&a=='m_flip'){await R('flip_item',{p_item:t.k})}
 else if(t&&(a=='m_r90'||a=='m_r180'))await up1(t,{rot:(t.r+(a=='m_r90'?90:180))%360});
 else if(t&&(a=='m_mp'||a=='m_mm'))await up1(t,{mark:t.m+(a=='m_mp'?1:-1)});
 else if(t&&['m_hand','m_top','m_bottom'].includes(a)){await R('return_item',{p_item:t.k,p_to:a.slice(2)});M.t=M.t.filter(x=>x!=t);M.sel=null;M.pvw=null;await osync()}
+else if(a=='m_atk')M.am=true;else if(a=='m_acx')M.am=false;
+else if(t&&(a=='m_atkm'||a=='m_atko'||a=='m_fx')){M.am=false;await R('announce',{p_room:O.id,p_kind:a=='m_fx'?'effect':a=='m_atkm'?'attack_monster':'attack_player',p_name:t.f?'':(card(t.id)?.name||'')})}
 else return false;
 }catch(e){M.msg=e.message||'Erro'}
 draw();return true}
@@ -300,8 +305,20 @@ return `<div class="ov"><div class="md"><b>${kn}</b>${b}</div></div>`}
 const AU={ctx:null,sv:.5,mv:.3,sc:1,th:'',mus:false,want:false};let MU=null,CT;
 function ac(){if(!AU.ctx)AU.ctx=new(window.AudioContext||window.webkitAudioContext)();if(AU.ctx.state=='suspended')AU.ctx.resume();return AU.ctx}
 function tone(f,d,ty,v,t0,dest){const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(t0||0);o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||c.destination);o.start(t);o.stop(t+d+.05)}
-function sfx(k){if(AU.sv<=0)return;try{const v=AU.sv*.25;if(k=='card'){tone(300,.05,'square',v*.5);tone(520,.08,'triangle',v,.04)}else if(k=='ok'){tone(660,.08,'triangle',v);tone(990,.14,'triangle',v,.08)}else tone(880,.05,'triangle',v)}catch(e){}}
-function music(on){AU.mus=on;try{const c=ac();if(!on){if(MU){clearInterval(MU.t);MU.g.gain.linearRampToValueAtTime(.0001,c.currentTime+.4);MU=null}return}if(MU)return;const g=c.createGain();g.gain.value=AU.mv*.12;g.connect(c.destination);const sc=[0,3,5,7,10,12,15,17];let i=0;const step=()=>{const f=110*Math.pow(2,sc[Math.floor(Math.random()*sc.length)]/12)*(Math.random()<.3?2:1);tone(f,2.4,'sine',1,0,g);if(i%4==0)tone(55*Math.pow(2,sc[(i/4)%3]/12),4,'triangle',.8,0,g);i++};step();MU={g,t:setInterval(step,900)}}catch(e){}}
+function nz(d,v,hp,t0){const c=ac(),n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+(t0||0))}
+function sw(f1,f2,d,ty,v,t0){const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(t0||0);o.type=ty;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(k){if(AU.sv<=0)return;try{const v=AU.sv*.3;
+if(k=='card'){sw(400,1800,.13,'sawtooth',v*.35);nz(.09,v*.5,3500)}
+else if(k=='place'){sw(1400,260,.1,'square',v*.4);tone(2400,.04,'sine',v*.5,.09);nz(.05,v*.3,5000,.09)}
+else if(k=='flip'){sw(300,2200,.18,'triangle',v*.5);tone(1600,.05,'square',v*.3,.18);tone(2400,.05,'square',v*.25,.23)}
+else if(k=='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,.09,'triangle',v*.8,i*.06))}
+else if(k=='attack'){sw(140,1000,.28,'sawtooth',v*.5);tone(1800,.03,'square',v*.3,.12);tone(2300,.03,'square',v*.3,.2);nz(.4,v*1.3,250,.28);sw(200,38,.45,'sine',v*1.6,.28);sw(900,120,.2,'sawtooth',v*.5,.28)}
+else if(k=='effect'){sw(250,1400,.45,'sine',v*.35);[784,988,1175,1568,1976,2349].forEach((f,i)=>{tone(f,.22,'triangle',v*.55,.12+i*.055);tone(f*2,.1,'sine',v*.2,.14+i*.055)})}
+else{tone(1320,.04,'square',v*.35);tone(1760,.05,'square',v*.3,.035)}}catch(e){}}
+function music(on){AU.mus=on;try{const c=ac();if(!on){if(MU){clearInterval(MU.t);MU.g.gain.linearRampToValueAtTime(.0001,c.currentTime+.5);MU=null}return}if(MU)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;g.gain.value=AU.mv*.14;g.connect(f);f.connect(c.destination);
+const ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],mf=m=>440*Math.pow(2,(m-69)/12);let i=0;
+const step=()=>{const k=i%32,cd=ch[(k/8)|0],n=cd[[0,1,2,1,2,1,0,2][k%8]]+(k%16<8?12:24);tone(mf(n),.35,'triangle',.7,0,g);if(k%8==0){cd.forEach(m=>tone(mf(m-12),2.2,'sine',.45,0,g));tone(mf(cd[0]-24),2.4,'sawtooth',.3,0,g)}if(k%4==2)tone(mf(n+12),.12,'square',.1,0,g);i++};
+step();MU={g,t:setInterval(step,300)}}catch(e){}}
 function cfgsave(){clearTimeout(CT);CT=setTimeout(()=>put('meta',{id:'cfg',sv:AU.sv,mv:AU.mv,sc:AU.sc,th:AU.th,mus:AU.mus}),300)}
 function cfgapply(){if(AU.th)document.documentElement.dataset.theme=AU.th;else delete document.documentElement.dataset.theme;$('main').style.zoom=S.tab=='mesa'?1:AU.sc}
 function cfgset(k,v){if(k=='th')AU.th=v;else AU[k]=v/100;if(k=='mv'&&MU)MU.g.gain.value=AU.mv*.12;const e=$('#v_'+k);if(e&&k!='th')e.textContent=Math.round(AU[k]*100)+'%';cfgapply();cfgsave();if(k=='sv')sfx('ok')}
